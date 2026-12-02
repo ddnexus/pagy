@@ -54,6 +54,18 @@ describe 'Pagy::Calendar::Unit Specs' do
       # After final -> last page (3)
       _(pagy.send(:page_at, Time.zone.local(2030), fit_time: true)).must_equal 3
     end
+
+    it 'returns the last page for a time in the last second of the range' do
+      time = Time.zone.local(2023, 12, 31, 23, 59, 59.5)
+      _(pagy.send(:page_at, time)).must_equal 3
+      _(pagy.send(:page_at, time, fit_time: true)).must_equal 3
+    end
+
+    it 'returns the page in the zone of the period for a time in another zone' do
+      # 2022-01-01 03:00 UTC is still 2021 in the zone of the period (Etc/GMT+5)
+      _(pagy.send(:page_at, Time.utc(2022, 1, 1, 3))).must_equal 1
+      _(pagy.send(:page_at, Time.utc(2022, 1, 1, 3).in_time_zone('Etc/UTC'))).must_equal 1
+    end
   end
 
   describe '#assign_empty_page_variables' do

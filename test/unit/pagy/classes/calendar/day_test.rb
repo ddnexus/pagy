@@ -49,5 +49,12 @@ describe 'Pagy::Calendar::Day Specs' do
       _(p.send(:page_at, Time.zone.local(2021, 10, 26))).must_equal 6
       _(p.send(:page_at, Time.zone.local(2023, 11, 13))).must_equal 754
     end
+
+    it 'returns the page of the same instant in another zone' do
+      p    = build
+      time = Time.zone.local(2021, 10, 26, 22) # 2021-10-27 03:00 UTC
+      _(p.send(:page_at, time.in_time_zone('Etc/UTC'))).must_equal 6
+      _(p.send(:page_at, Time.zone.local(2023, 11, 13, 23, 59, 59.5), fit_time: true)).must_equal 754
+    end
   end
 end
