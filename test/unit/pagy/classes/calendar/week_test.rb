@@ -52,5 +52,11 @@ describe 'Pagy::Calendar::Week Specs' do
       _(p.send(:page_at, Time.zone.local(2021, 10, 26))).must_equal 2
       _(p.send(:page_at, Time.zone.local(2023, 11, 13))).must_equal 109
     end
+
+    it 'returns the page number for a Date and a DateTime' do
+      p = build
+      _(p.send(:page_at, Date.new(2021, 10, 26))).must_equal 2
+      _(p.send(:page_at, DateTime.new(2021, 10, 26, 12))).must_equal 2
+    end
   end
 end
