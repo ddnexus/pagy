@@ -48,11 +48,34 @@ describe 'Pagy::Calendar::Unit Specs' do
       _ { pagy.send(:page_at, Time.zone.local(2030)) }.must_raise Pagy::RangeError
     end
 
+    it 'reports the range that excludes its end in the RangeError message' do
+      error = _ { pagy.send(:page_at, Time.zone.local(2024)) }.must_raise Pagy::RangeError
+      _(error.message).must_include 'expected :time in 2021-01-01 00:00:00 -0500...2024-01-01 00:00:00 -0500; got'
+    end
+
+    it 'returns the page in the zone of the period for a Date and a DateTime' do
+      _(pagy.send(:page_at, Date.new(2022, 5, 1))).must_equal 2
+      # 2022-01-01 03:00 UTC is still 2021 in the zone of the period (Etc/GMT+5)
+      _(pagy.send(:page_at, DateTime.new(2022, 1, 1, 3))).must_equal 1
+    end
+
     it 'fits time to start/end with fit_time option' do
       # Before initial -> page 1
       _(pagy.send(:page_at, Time.zone.local(2020), fit_time: true)).must_equal 1
       # After final -> last page (3)
       _(pagy.send(:page_at, Time.zone.local(2030), fit_time: true)).must_equal 3
+    end
+
+    it 'returns the last page for a time in the last second of the range' do
+      time = Time.zone.local(2023, 12, 31, 23, 59, 59.5)
+      _(pagy.send(:page_at, time)).must_equal 3
+      _(pagy.send(:page_at, time, fit_time: true)).must_equal 3
+    end
+
+    it 'returns the page in the zone of the period for a time in another zone' do
+      # 2022-01-01 03:00 UTC is still 2021 in the zone of the period (Etc/GMT+5)
+      _(pagy.send(:page_at, Time.utc(2022, 1, 1, 3))).must_equal 1
+      _(pagy.send(:page_at, Time.utc(2022, 1, 1, 3).in_time_zone('Etc/UTC'))).must_equal 1
     end
   end
 

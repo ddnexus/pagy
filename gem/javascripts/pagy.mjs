@@ -137,7 +137,7 @@ export default (() => {
     });
   };
   return {
-    version: "43.8.8",
+    version: "43.8.9",
     init(arg) {
       newKeys = {};
       const target = arg instanceof HTMLElement ? arg : document, elements = target.querySelectorAll("[data-pagy]");

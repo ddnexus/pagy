@@ -49,12 +49,12 @@ class Pagy
       # In case of time out of range, the :fit_time option avoids the RangeError
       # and returns the closest page to the passed time argument (first or last page).
       def page_at(time, **options)
-        fit_time  = time
-        fit_final = @final - 1
-        unless time.between?(@initial, fit_final)
-          raise RangeError.new(self, :time, "between #{@initial} and #{fit_final}", time) unless options[:fit_time]
+        fit_time = time.in_time_zone(@initial.time_zone) # the units start and end in the zone of the period
+        range    = @initial...@final                      # the last unit ends right before @final
+        unless range.cover?(fit_time)
+          raise RangeError.new(self, :time, "in #{range}", time) unless options[:fit_time]
 
-          fit_time = time < @final ? @initial : fit_final
+          fit_time = fit_time < @initial ? @initial : @final - 1
         end
         offset = page_offset_at(fit_time)   # offset starts from 0
         @order == :asc ? offset + 1 : @last - offset

@@ -22,7 +22,7 @@ class E2eTest < Minitest::Spec
                                      process_timeout: 30, # many browsers may start at the same time
                                      window_size:     [1920, 1080],
                                      browser_options: { 'no-sandbox' => nil },
-                                     extensions:      [{ source: E2eFunctions::PAGE_TRACKER }])
+                                     init_scripts:    [{ source: E2eFunctions::PAGE_TRACKER }])
   end
 
   after { @browser&.quit }
