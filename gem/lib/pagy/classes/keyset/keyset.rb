@@ -92,6 +92,7 @@ class Pagy
     def assign_page
       cutoff        = Keyset.decode(@options[:page])
       @prior_cutoff = cutoff if cutoff.is_a?(Array) && cutoff.size == @keyset.size
+      @page         = @options[:page] if @prior_cutoff
     end
 
     def fetch_records
