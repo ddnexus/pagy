@@ -4,6 +4,6 @@
 /coverage/
 node_modules/
 ___*
-/.claude/settings.local.json
+/.claude/
 /src/*.js
 /src/*.js.map
