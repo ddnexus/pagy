@@ -1,8 +1,7 @@
-### Changes in 43.8.9
+### Changes in 43.8.10
 
 <!-- changes_start -->
-- Accept Date and DateTime in the calendar url_at and fix its RangeError message
-- Fix the calendar url_at for the last second of the range and other time zones (#947)
+- Restore Pagy::Keyset#page for valid cursors (#950)
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)
