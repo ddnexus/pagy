@@ -61,6 +61,7 @@ describe "Pagy Keyset" do
           not_cutoffs.each do |reason, value|
             pagy = Pagy::Keyset.new(model.order(:id), page: Pagy::B64.urlsafe_encode(value.to_json), limit: 5)
 
+            _(pagy.page).must_be_nil reason
             _(pagy.records.map(&:id)).must_equal [1, 2, 3, 4, 5], reason
           end
         end
@@ -175,13 +176,14 @@ describe "Pagy Keyset" do
         it 'handles the page/cut for the first page' do
           pagy = Pagy::Keyset.new(model.order(:id), limit: 10)
 
-          _(pagy.instance_variable_get(:@cut)).must_be_nil
+          _(pagy.page).must_be_nil
           _(pagy.next).must_equal "WzEwXQ" # [10]
         end
 
         it 'handles the page/cut for the second page' do
           pagy = Pagy::Keyset.new(model.order(:id), limit: 10, page: "WzEwXQ")
 
+          _(pagy.page).must_equal "WzEwXQ"
           _(pagy.records.first.id).must_equal 11
           _(pagy.next).must_equal "WzIwXQ" # [20]
         end
@@ -189,6 +191,7 @@ describe "Pagy Keyset" do
         it 'handles the page/cut for the last page' do
           pagy = Pagy::Keyset.new(model.order(:id), limit: 10, page: "WzQwXQ") # [40]
 
+          _(pagy.page).must_equal "WzQwXQ"
           _(pagy.records.first.id).must_equal 41
           _(pagy.next).must_be_nil
         end
