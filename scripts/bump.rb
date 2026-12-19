@@ -80,8 +80,8 @@ PagyApps::INDEX.values).each do |path|
   replace_string_in_file(path, old_version.to_s, new_version.to_s)
 end
 
-# Update the Gefile.lock
-system('bundle lock --update pagy')
+# Update the Gemfile.lock (conservative, so that the dependencies of pagy are not bumped as well)
+system('bundle lock --update pagy --conservative')
 
 # Base version changes (x.y)
 old_major, old_minor, = old_version.to_s.split('.')
