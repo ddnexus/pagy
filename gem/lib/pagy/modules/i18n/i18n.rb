@@ -9,7 +9,7 @@ class Pagy
     class KeyError < KeyError; end
 
     # Match only valid locale names. (See https://www.rfc-editor.org/info/rfc4647/)
-    LOCALE_PATTERN = /\A[a-zA-Z]{2,8}(-[a-zA-Z0-9]{1,8})*\z/
+    LOCALE_PATTERN = /\A[a-zA-Z]{1,8}(?:-[a-zA-Z0-9]{1,8})*\z/
 
     extend self
 
@@ -46,7 +46,7 @@ class Pagy
       path = pathnames.reverse.map { |p| p.join("#{locale}.yml") }.find(&:exist?)
       unless path
         warn %(Pagy::I18n: missing dictionary file for #{locale.inspect} locale; using "en" instead)
-        return locales[locale] = locales['en'] || load(locale: 'en')
+        return locales['en'] || load(locale: 'en') # never cache the input, so that its size stays bounded
       end
 
       dictionary = YAML.load_file(path)[locale]

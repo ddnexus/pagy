@@ -53,6 +53,9 @@ describe 'Pagy::I18n Specs' do
 
       i18n.locale = 'zh-Hant-CN'
       _(i18n.locale).must_equal 'zh-Hant-CN'
+
+      i18n.locale = 'x-mylang' # RFC 4647 allows a 1 letter first subtag
+      _(i18n.locale).must_equal 'x-mylang'
     end
 
     it 'silently falls back to the default for invalid or path-like locales' do
@@ -135,6 +138,18 @@ describe 'Pagy::I18n Specs' do
       i18n.locale = 'zz' # valid BCP 47 shape, but no zz.yml dictionary
       _out, err = capture_io { _(i18n.translate('pagy.item_name', count: 1)).must_equal 'item' }
       _(err).must_match 'Pagy::I18n: missing dictionary file for "zz" locale; using "en" instead'
+    end
+
+    it 'does not cache missing locales' do
+      i18n.locale = 'en'
+      i18n.translate('pagy.item_name', count: 1)
+      keys = i18n.locales.keys
+      2.times do |i|
+        i18n.locale = "zz-#{i}"
+        _out, err = capture_io { _(i18n.translate('pagy.item_name', count: 1)).must_equal 'item' }
+        _(err).must_match %(Pagy::I18n: missing dictionary file for "zz-#{i}" locale; using "en" instead)
+      end
+      _(i18n.locales.keys).must_equal keys
     end
 
     it 'raises error for missing pagy key' do
