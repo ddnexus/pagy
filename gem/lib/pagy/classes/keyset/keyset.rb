@@ -21,6 +21,8 @@ class Pagy
 
     class TypeError < ::TypeError; end
 
+    MAX_PAGE_LENGTH = 8192 # longest page param decoded: the client sends it in the URL, which servers cap at about 8 KB
+
     # Factory method: detect the set type, configure the subclass, and instantiate.
     def self.new(set, **)
       # 1. Handle direct subclass usage (e.g. Pagy::Keyset::ActiveRecord.new)
@@ -50,7 +52,7 @@ class Pagy
 
     # Decode the page option (Keyset.decode function)
     def self.decode(page)
-      JSON.parse(B64.urlsafe_decode(page)) if page
+      JSON.parse(B64.urlsafe_decode(page)) if page && page.length <= MAX_PAGE_LENGTH
     rescue JSON::ParserError, ArgumentError
       nil
     end

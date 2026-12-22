@@ -41,6 +41,8 @@ describe "Pagy::Keyset::Keynav" do
             'missing prior cutoff'     => ['key', 3, 5, nil, [30], [40]],
             'next cutoff beyond last'  => ['key', 2, 3, [10], [20], [30]],
             'missing next cutoff'      => ['key', 2, 5, [10], [20], nil],
+            'too many cutoffs'         => ['key', 2, 6, [10], [20], [30], [40]],
+            'last beyond 64 bits'      => ['key', 2, 2**63, [10], [20], [30]],
             'not a page array'         => { 'key' => 2 } }
         end
 

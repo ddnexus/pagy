@@ -49,6 +49,13 @@ describe "Pagy Keyset" do
           _(pagy.records.size).must_equal 5
         end
 
+        it 'treats a page param longer than MAX_PAGE_LENGTH as first page' do
+          page = Pagy::B64.urlsafe_encode("[5]#{' ' * Pagy::Keyset::MAX_PAGE_LENGTH}") # a valid cutoff padded with JSON spaces
+          pagy = Pagy::Keyset.new(model.order(:id), page:, limit: 5)
+          _(pagy.page).must_be_nil
+          _(pagy.records.map(&:id)).must_equal [1, 2, 3, 4, 5]
+        end
+
         let(:not_cutoffs) do
           { 'integer'     => 5,
             'string'      => 'x',

@@ -7,6 +7,8 @@ class Pagy
       # Avoid conflicts between filter arguments in composite SQL fragments
       PRIOR_PREFIX = 'prior_'
       PAGE_PREFIX  = 'page_'
+      MAX_CUTOFFS  = 3              # the client sends the prior, page and next cutoffs
+      MAX_LAST     = (2**63) - 1    # largest 64-bit integer: bounds the cost of the position check
       # The delete count of the client splice and the increment of @last for each type of update
       SPLICE = { append: [1, 1],          # add the cutoff of the last page
                  split:  [0, 1],          # insert the cutoff of a grown page before its old cutoff
@@ -72,6 +74,7 @@ class Pagy
       # each cutoff of the array (prior, page and next cutoff, if sent) must be present only at those positions
       def valid_page?(storage_key = nil, page = nil, last = nil, *cutoffs)
         storage_key.is_a?(String) && page.is_a?(Integer) && last.is_a?(Integer) && page.between?(1, last) &&
+          last <= MAX_LAST && cutoffs.size <= MAX_CUTOFFS &&
           cutoffs.all? { _1.nil? || (_1.is_a?(Array) && _1.size == @keyset.size) } &&
           (0...[cutoffs.size, 2].max).all? { cutoffs[_1].nil? != (page - 1 + _1).between?(1, last - 1) }
       end
