@@ -28,10 +28,11 @@ class Pagy
   remove_const(:LIMIT_TOKEN)
   LIMIT_TOKEN = '___PAGY_LIMIT___'
 
-  # Switch to the `request.params` to get access to rails-added path parameters
+  # Switch to the `request.params` to get access to rails-added path parameters.
+  # Convert them to a plain Hash, so that the nested root_key hash that pagy fills is the one it reads back.
   module RequestOverride
     def get_params(request)
-      request.params
+      request.params.to_hash.freeze
     end
   end
   Request.prepend RequestOverride
@@ -45,11 +46,17 @@ class Pagy
   Method.prepend MethodOverride
 
   # Compose the final URL using `url_for`.
+  # Only the route path parameters and the pagy page and limit keys go at the top level of the `url_for` options.
+  # Every other param goes under its :params key, which Rails appends to the query string and never reads as an
+  # option, so that a client param such as `script_name`, `host` or `use_route` cannot alter the generated URLs.
   module LinkableOverride
     def compose_url(absolute, _path, params, fragment)
-      params[:anchor]    = fragment unless fragment.to_s.empty?
-      params[:only_path] = !absolute
-      @context.url_for(params)
+      route_keys   = [*@context.request.path_parameters.keys, @options[:page_key], @options[:limit_key]].map(&:to_s)
+      route, query = params.to_h.partition { |key, _| route_keys.include?(key.to_s) }.map(&:to_h)
+      route[:params]    = query
+      route[:anchor]    = fragment.delete_prefix('#') unless fragment.to_s.empty?
+      route[:only_path] = !absolute
+      @context.url_for(route)
     end
   end
   Linkable.prepend LinkableOverride
