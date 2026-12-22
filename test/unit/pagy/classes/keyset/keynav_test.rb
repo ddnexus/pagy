@@ -60,6 +60,22 @@ describe "Pagy::Keyset::Keynav" do
         end
       end
 
+      let(:unbounded_cutoffs) do
+        { 'prior cutoff' => [['1e1000', 3], ['5.50', 5], nil],
+          'page cutoff'  => [['3.50', 3], ['1e1000', 5], nil],
+          'next cutoff'  => [['3.50', 3], ['5.50', 5], ['1e1000', 7]] }
+      end
+
+      it 'restarts from page 1 with a cutoff decimal beyond MAX_DECIMAL_DIGITS' do
+        set = (model == Pet ? Product : ProductSequel).order(:price, :id)
+        unbounded_cutoffs.each do |reason, cutoffs|
+          pagy = Pagy::Keyset::Keynav.new(set, page: ['key', 2, 4, *cutoffs], limit: 2)
+
+          _(pagy.page).must_equal 1, reason
+          _(pagy.records.map(&:id)).must_equal [1, 2], reason
+        end
+      end
+
       describe 'optional options' do
         it 'uses :tuple_comparison' do
           set = model.order(:animal, :name, :id)

@@ -75,7 +75,7 @@ class Pagy
       def valid_page?(storage_key = nil, page = nil, last = nil, *cutoffs)
         storage_key.is_a?(String) && page.is_a?(Integer) && last.is_a?(Integer) && page.between?(1, last) &&
           last <= MAX_LAST && cutoffs.size <= MAX_CUTOFFS &&
-          cutoffs.all? { _1.nil? || (_1.is_a?(Array) && _1.size == @keyset.size) } &&
+          cutoffs.all? { _1.nil? || (_1.is_a?(Array) && _1.size == @keyset.size && bounded?(_1)) } &&
           (0...[cutoffs.size, 2].max).all? { cutoffs[_1].nil? != (page - 1 + _1).between?(1, last - 1) }
       end
 

@@ -251,3 +251,30 @@ describe "Pagy Keyset" do
     end
   end
 end
+
+describe "Pagy Keyset with a decimal keyset" do
+  [Product, ProductSequel].each do |model|
+    describe "with #{model}" do
+      let(:set)              { model.order(:price, :id) }
+      let(:unbounded_prices) { %w[1e1000 -1e1000 1e1000000] }
+      let(:bounded_prices)   { %w[3.50 1e999 1e-1000 Infinity NaN] }
+
+      it 'treats a cutoff decimal beyond MAX_DECIMAL_DIGITS as first page' do
+        unbounded_prices.each do |price|
+          pagy = Pagy::Keyset.new(set, page: Pagy::B64.urlsafe_encode([price, 3].to_json), limit: 3)
+
+          _(pagy.page).must_be_nil price
+          _(pagy.records.map(&:id)).must_equal [1, 2, 3], price
+        end
+      end
+
+      it 'keeps a cutoff decimal within MAX_DECIMAL_DIGITS' do
+        bounded_prices.each do |price|
+          page = Pagy::B64.urlsafe_encode([price, 3].to_json)
+
+          _(Pagy::Keyset.new(set, page:, limit: 3).page).must_equal page, price
+        end
+      end
+    end
+  end
+end
