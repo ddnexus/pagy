@@ -20,7 +20,7 @@ describe 'Pagy::CountishPaginator' do
     end
 
     it 'serves page 1 for a malformed page param' do
-      %w[abc 0 -1].each do |page|
+      ['abc', '0', '-1', '9' * 20].each do |page|
         pagy, = MockApp.new(params: { page: "#{page} 50" }).pagy(:countish, collection)
 
         _(pagy.page).must_equal 1
@@ -28,7 +28,7 @@ describe 'Pagy::CountishPaginator' do
     end
 
     it 'recounts for a malformed count param' do
-      ['-1', '9' * 400].each do |count|
+      ['-1', '9' * 19, '9' * 400].each do |count|
         pagy, = MockApp.new(params: { page: "3 #{count}" }).pagy(:countish, collection)
 
         _(pagy.page).must_equal 3

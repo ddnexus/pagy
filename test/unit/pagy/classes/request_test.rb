@@ -55,6 +55,17 @@ describe 'Pagy::Request Specs' do
     end
   end
 
+  describe '.integer' do
+    it 'parses a param up to the length of a 64-bit integer' do
+      _(Pagy::Request.integer('9' * 19)).must_equal(('9' * 19).to_i)
+      _(Pagy::Request.integer(nil)).must_equal 0
+    end
+
+    it 'returns nil for a param longer than a 64-bit integer' do
+      _(Pagy::Request.integer('9' * 20)).must_be_nil
+    end
+  end
+
   describe '#resolve_page' do
     it 'returns 1 by default when missing' do
       req = Pagy::Request.new(default_options.merge(request: { params: {} }))
@@ -68,6 +79,11 @@ describe 'Pagy::Request Specs' do
 
     it 'returns 1 when page is 0' do
       req = Pagy::Request.new(default_options.merge(request: { params: { 'page' => '0' } }))
+      _(req.resolve_page).must_equal 1
+    end
+
+    it 'returns 1 when page is longer than a 64-bit integer' do
+      req = Pagy::Request.new(default_options.merge(request: { params: { 'page' => '9' * 20 } }))
       _(req.resolve_page).must_equal 1
     end
 
@@ -145,6 +161,13 @@ describe 'Pagy::Request Specs' do
       it 'returns options limit if params limit is negative' do
         opts[:limit] = 20
         opts[:request][:params] = { 'limit' => '-5' }
+        req = Pagy::Request.new(opts)
+        _(req.resolve_limit).must_equal 20
+      end
+
+      it 'returns options limit if params limit is longer than a 64-bit integer' do
+        opts[:limit] = 20
+        opts[:request][:params] = { 'limit' => '9' * 20 }
         req = Pagy::Request.new(opts)
         _(req.resolve_limit).must_equal 20
       end
