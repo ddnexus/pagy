@@ -13,8 +13,8 @@ zh-TW:
     item_name: "項"
     info_tag:
       no_count: "第 %{page} 頁，共 %{pages} 頁"
-      no_items: "未找到任何 %{item_name}"
-      single_page: "顯示 %{count} 項 %{item_name}"
-      multiple_pages: "共 %{count} 項 %{item_name}，顯示第 %{from} 至 %{to} 項"
+      no_items: "未找到任何%{item_name}"
+      single_page: "顯示 %{count} %{item_name}"
+      multiple_pages: "共 %{count} %{item_name}，顯示第 %{from} 至 %{to} %{item_name}"
     input_nav_js: "第 %{page_input} 頁，共 %{pages} 頁"
-    limit_tag_js: "每頁顯示 %{limit_input} 項 %{item_name}"
+    limit_tag_js: "每頁顯示 %{limit_input} %{item_name}"
