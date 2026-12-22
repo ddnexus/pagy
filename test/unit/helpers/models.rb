@@ -23,7 +23,16 @@ ActiveRecord::Migration.suppress_messages do
       t.string :animal
       t.date :birthdate
     end
+
+    create_table :products, force: true do |t|
+      t.decimal :price, precision: 10, scale: 2
+    end
   end
+end
+
+DB.create_table! :products_sequel do
+  primary_key :id
+  BigDecimal :price, size: [10, 2], null: false
 end
 
 DB.create_table! :pets_sequel do
@@ -36,6 +45,8 @@ end
 class Event < ActiveRecord::Base; end
 class Pet < ActiveRecord::Base; end
 class PetSequel < Sequel::Model(:pets_sequel); end
+class Product < ActiveRecord::Base; end
+class ProductSequel < Sequel::Model(:products_sequel); end
 
 TIMES = <<~TIMES
   2021-10-21 13:18:23 +0000
@@ -610,3 +621,7 @@ end
 Event.insert_all(event_data)
 Pet.insert_all(pet_data)
 DB[:pets_sequel].multi_insert(pet_data)
+
+product_data = (1..10).map { |i| { price: BigDecimal("#{i}.50") } }
+Product.insert_all(product_data)
+DB[:products_sequel].multi_insert(product_data)

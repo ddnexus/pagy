@@ -1,7 +1,8 @@
-### Changes in 43.8.12
+### Changes in 43.8.13
 
 <!-- changes_start -->
-- Fix the Turkish item name after a number (#952)
+- Restart the keyset pagination from a cutoff decimal with too many digits
+- Bound the size of the keyset page cursor and of the keynav page array
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)

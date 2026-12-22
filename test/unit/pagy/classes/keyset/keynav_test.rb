@@ -41,6 +41,8 @@ describe "Pagy::Keyset::Keynav" do
             'missing prior cutoff'     => ['key', 3, 5, nil, [30], [40]],
             'next cutoff beyond last'  => ['key', 2, 3, [10], [20], [30]],
             'missing next cutoff'      => ['key', 2, 5, [10], [20], nil],
+            'too many cutoffs'         => ['key', 2, 6, [10], [20], [30], [40]],
+            'last beyond 64 bits'      => ['key', 2, 2**63, [10], [20], [30]],
             'not a page array'         => { 'key' => 2 } }
         end
 
@@ -55,6 +57,22 @@ describe "Pagy::Keyset::Keynav" do
             _(pagy.records.size).must_equal 10, reason
             _(pagy.update).must_equal [nil, 'root', 'page', 2, [1, 1, [10]], [nil, nil, nil]], reason
           end
+        end
+      end
+
+      let(:unbounded_cutoffs) do
+        { 'prior cutoff' => [['1e1000', 3], ['5.50', 5], nil],
+          'page cutoff'  => [['3.50', 3], ['1e1000', 5], nil],
+          'next cutoff'  => [['3.50', 3], ['5.50', 5], ['1e1000', 7]] }
+      end
+
+      it 'restarts from page 1 with a cutoff decimal beyond MAX_DECIMAL_DIGITS' do
+        set = (model == Pet ? Product : ProductSequel).order(:price, :id)
+        unbounded_cutoffs.each do |reason, cutoffs|
+          pagy = Pagy::Keyset::Keynav.new(set, page: ['key', 2, 4, *cutoffs], limit: 2)
+
+          _(pagy.page).must_equal 1, reason
+          _(pagy.records.map(&:id)).must_equal [1, 2], reason
         end
       end
 

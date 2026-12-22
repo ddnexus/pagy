@@ -49,6 +49,13 @@ describe "Pagy Keyset" do
           _(pagy.records.size).must_equal 5
         end
 
+        it 'treats a page param longer than MAX_PAGE_LENGTH as first page' do
+          page = Pagy::B64.urlsafe_encode("[5]#{' ' * Pagy::Keyset::MAX_PAGE_LENGTH}") # a valid cutoff padded with JSON spaces
+          pagy = Pagy::Keyset.new(model.order(:id), page:, limit: 5)
+          _(pagy.page).must_be_nil
+          _(pagy.records.map(&:id)).must_equal [1, 2, 3, 4, 5]
+        end
+
         let(:not_cutoffs) do
           { 'integer'     => 5,
             'string'      => 'x',
@@ -239,6 +246,33 @@ describe "Pagy Keyset" do
             _(pages.flatten).must_equal collection
             _(collection.each_slice(9).to_a).must_equal pages
           end
+        end
+      end
+    end
+  end
+end
+
+describe "Pagy Keyset with a decimal keyset" do
+  [Product, ProductSequel].each do |model|
+    describe "with #{model}" do
+      let(:set)              { model.order(:price, :id) }
+      let(:unbounded_prices) { %w[1e1000 -1e1000 1e1000000] }
+      let(:bounded_prices)   { %w[3.50 1e999 1e-1000 Infinity NaN] }
+
+      it 'treats a cutoff decimal beyond MAX_DECIMAL_DIGITS as first page' do
+        unbounded_prices.each do |price|
+          pagy = Pagy::Keyset.new(set, page: Pagy::B64.urlsafe_encode([price, 3].to_json), limit: 3)
+
+          _(pagy.page).must_be_nil price
+          _(pagy.records.map(&:id)).must_equal [1, 2, 3], price
+        end
+      end
+
+      it 'keeps a cutoff decimal within MAX_DECIMAL_DIGITS' do
+        bounded_prices.each do |price|
+          page = Pagy::B64.urlsafe_encode([price, 3].to_json)
+
+          _(Pagy::Keyset.new(set, page:, limit: 3).page).must_equal page, price
         end
       end
     end
