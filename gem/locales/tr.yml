@@ -14,7 +14,7 @@ tr:
     gap: "&hellip;"
     item_name:
       one: "kayıt"
-      other: "kayıtlar"
+      other: "kayıt"
     info_tag:
       no_count: "Sayfa %{page} / %{pages}"
       no_items: "Hiç %{item_name} bulunamadı"
