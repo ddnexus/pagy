@@ -16,7 +16,7 @@ expect the old/deprecated functionality to be supported ONLY during the current 
 
 ### Recommended Version Constraint
 
-Given a version number `MAJOR.MINOR.PATCH` (e.g. `43.8.13`):
+Given a version number `MAJOR.MINOR.PATCH` (e.g. `43.8.14`):
 
 The `gem 'pagy', '~> 43.0'` Gemfile entry (without the PATCH number) ensures that the `bundle update` command will update pagy to
 the most recent version WITHOUT BREAKING CHANGES.
@@ -51,6 +51,13 @@ If you upgrade from version `< 9.0.0` see the following:
   **IMPORTANT**: The [Issue #890](https://github.com/ddnexus/pagy/issues/890) still affect the `:max_pages` option, so stop using it ASAP.
 - `:client_max_limit` and `:max_limit` options: use `:client_limit` instead.
 <hr>
+
+#### Version 43.8.14
+
+- Ignore the integer params longer than a 64-bit integer
+  - An oversized page or limit param falls back to its default, without costing CPU or memory
+  - Reported by Zac (7a6163) in GHSA-2jw8-hhc7-wjjv
+- Keep the client params out of the url_for options in the Rails page segment override (close #954)
 
 #### Version 43.8.13
 
