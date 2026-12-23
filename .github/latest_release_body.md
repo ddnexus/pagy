@@ -1,8 +1,10 @@
-### Changes in 43.8.13
+### Changes in 43.8.14
 
 <!-- changes_start -->
-- Restart the keyset pagination from a cutoff decimal with too many digits
-- Bound the size of the keyset page cursor and of the keynav page array
+- Ignore the integer params longer than a 64-bit integer
+  - An oversized page or limit param falls back to its default, without costing CPU or memory
+  - Reported by Zac (7a6163) in GHSA-2jw8-hhc7-wjjv
+- Keep the client params out of the url_for options in the Rails page segment override (close #954)
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)

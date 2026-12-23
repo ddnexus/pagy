@@ -34,7 +34,7 @@ describe 'Pagy::OffsetPaginator Specs' do
 
     it 'returns empty records on an out-of-range page with a huge page number' do
       # Ruby indexes an Array with a C long, so the computed offset would raise a RangeError
-      app = MockApp.new(params: { page: '9' * 25 })
+      app = MockApp.new(params: { page: '9' * 19 })
       pagy, results = app.pagy(collection, limit: 5)
 
       _(pagy.in).must_equal 0

@@ -40,11 +40,18 @@ describe 'Pagy::CountlessPaginator' do
     end
 
     it 'serves page 1 for a malformed page param' do
-      %w[abc 0 -1].each do |page|
+      ['abc', '0', '-1', '9' * 20].each do |page|
         pagy, = MockApp.new(params: { page: }).pagy(:countless, collection)
 
         _(pagy.page).must_equal 1
       end
+    end
+
+    it 'ignores an oversized last hint' do
+      pagy, = MockApp.new(params: { page: "2 #{'9' * 20}" }).pagy(:countless, collection)
+
+      _(pagy.page).must_equal 2
+      _(pagy.last).must_equal 3
     end
 
     it 'handles string page param without last hint' do

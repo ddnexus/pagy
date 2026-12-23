@@ -4,6 +4,14 @@ class Pagy
   # Decouple the request from the env, allowing non-rack apps to use pagy by passing a hash.
   # Resolve the :page and :limit options from params.
   class Request
+    MAX_INTEGER_LENGTH = ((2**63) - 1).to_s.length # digits of the largest 64-bit integer: longer params cost CPU and memory
+
+    # Parse a client integer param, or return nil when it is too long to be valid
+    def self.integer(value)
+      value = value.to_s
+      value.to_i if value.length <= MAX_INTEGER_LENGTH
+    end
+
     def initialize(options)
       @options = options
       request  = @options[:request]
@@ -23,7 +31,7 @@ class Pagy
 
     def resolve_page(page_key = @options[:page_key] || DEFAULT[:page_key], force_integer: true)
       page = @params.dig(@options[:root_key], page_key) || @params[page_key]
-      return [page.to_s.to_i, 1].max if force_integer
+      return [Request.integer(page).to_i, 1].max if force_integer
 
       page if page.is_a?(String) && !page.empty?
     end
@@ -34,7 +42,7 @@ class Pagy
       return default unless client_limit
 
       limit_key = @options[:limit_key] || DEFAULT[:limit_key]
-      limit     = (@params.dig(@options[:root_key], limit_key) || @params[limit_key]).to_s.to_i
+      limit     = Request.integer(@params.dig(@options[:root_key], limit_key) || @params[limit_key]).to_i
       limit.positive? ? [limit, client_limit].min : default
     end
 

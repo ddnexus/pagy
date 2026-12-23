@@ -8,7 +8,7 @@ class Pagy
       options[:page] ||= options[:request].resolve_page(force_integer: false) # accept nil and strings
 
       if options[:page].is_a?(String)
-        page, last     = options[:page].split.map(&:to_i) # ' ' separator, (encoded as '+' by Countless#compose_page_param)
+        page, last     = options[:page].split.map { Request.integer(_1) } # ' ' separator ('+' in the url)
         options[:page] = [page.to_i, 1].max # the client may send a malformed page
         options[:last] = last if last&.positive?
       end
