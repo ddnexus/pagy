@@ -13,8 +13,8 @@ zh-CN:
     item_name: "项"
     info_tag:
       no_count: "第 %{page} 页，共 %{pages} 页"
-      no_items: "未找到任何 %{item_name}"
-      single_page: "显示 %{count} 项 %{item_name}"
-      multiple_pages: "共 %{count} 项 %{item_name}，显示第 %{from}-%{to} 项"
+      no_items: "未找到任何%{item_name}"
+      single_page: "显示 %{count} %{item_name}"
+      multiple_pages: "共 %{count} %{item_name}，显示第 %{from}-%{to} %{item_name}"
     input_nav_js: "第 %{page_input} 页，共 %{pages} 页"
-    limit_tag_js: "每页显示 %{limit_input} 项 %{item_name}"
+    limit_tag_js: "每页显示 %{limit_input} %{item_name}"
