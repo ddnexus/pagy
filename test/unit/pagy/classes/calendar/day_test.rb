@@ -57,4 +57,25 @@ describe 'Pagy::Calendar::Day Specs' do
       _(p.send(:page_at, Time.zone.local(2023, 11, 13, 23, 59, 59.5), fit_time: true)).must_equal 754
     end
   end
+
+  # Midnight does not exist on the days that start DST at 00:00: they start at 01:00
+  describe 'DST starting at midnight' do
+    it 'starts and ends each page at the beginning of the day' do
+      Time.zone = 'Africa/Cairo'
+      period    = [Time.zone.local(2025, 4, 24, 10), Time.zone.local(2025, 4, 27, 10)]
+      p         = build(period: period, page: 2)
+      _(p.from).must_equal Time.zone.local(2025, 4, 25, 1)
+      _(p.to).must_equal Time.zone.local(2025, 4, 26)
+    end
+
+    it 'keeps all the pages of a period that starts that day' do
+      Time.zone = 'Africa/Cairo'
+      period    = [Time.zone.local(2025, 4, 25, 10), Time.zone.local(2025, 4, 27, 10)]
+      p         = build(period: period, page: 3)
+      _(p.last).must_equal 3
+      _(p.from).must_equal Time.zone.local(2025, 4, 27)
+      _(p.to).must_equal Time.zone.local(2025, 4, 28)
+      _(p.send(:page_at, Time.zone.local(2025, 4, 26, 0, 30))).must_equal 2
+    end
+  end
 end

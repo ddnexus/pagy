@@ -23,11 +23,11 @@ class Pagy # :nodoc:
         @final   = @ending.next_quarter.beginning_of_quarter
         @last    = (months_in(@final) - months_in(@initial)) / 3
         @from    = starting_time_for(@page)
-        @to      = @from.next_quarter
+        @to      = @from.next_quarter.beginning_of_quarter
       end
 
       def starting_time_for(page)
-        @initial.months_since(time_offset_for(page) * 3)
+        @initial.months_since(time_offset_for(page) * 3).beginning_of_quarter
       end
 
       def page_offset_at(time)

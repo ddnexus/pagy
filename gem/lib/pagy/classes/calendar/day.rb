@@ -16,11 +16,11 @@ class Pagy
         @final   = @ending.tomorrow.beginning_of_day
         @last    = page_offset(@initial, @final)
         @from    = starting_time_for(@page)
-        @to      = @from.tomorrow
+        @to      = @from.tomorrow.beginning_of_day
       end
 
       def starting_time_for(page)
-        @initial.days_since(time_offset_for(page))
+        @initial.days_since(time_offset_for(page)).beginning_of_day
       end
 
       def page_offset_at(time)
@@ -30,7 +30,7 @@ class Pagy
       private
 
       def page_offset(time_a, time_b)  # remove in 6.0
-        (time_b.time - time_a.time).to_i / 1.day
+        (time_b.to_date - time_a.to_date).to_i
       end
     end
   end
