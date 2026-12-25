@@ -59,4 +59,18 @@ describe 'Pagy::Calendar::Week Specs' do
       _(p.send(:page_at, DateTime.new(2021, 10, 26, 12))).must_equal 2
     end
   end
+
+  # Midnight does not exist on the days that start DST at 00:00: they start at 01:00
+  describe 'DST starting at midnight' do
+    it 'keeps all the pages of a period that starts that week' do
+      Time.zone = 'Asia/Beirut'
+      period    = [Time.zone.local(2025, 4, 1, 10), Time.zone.local(2025, 4, 15, 10)]
+      p         = build(period: period, page: 3)
+      _(p.instance_variable_get(:@initial)).must_equal Time.zone.local(2025, 3, 30, 1)
+      _(p.last).must_equal 3
+      _(p.from).must_equal Time.zone.local(2025, 4, 13)
+      _(p.to).must_equal Time.zone.local(2025, 4, 20)
+      _(p.send(:page_at, Time.zone.local(2025, 4, 6, 0, 30))).must_equal 2
+    end
+  end
 end

@@ -16,11 +16,11 @@ class Pagy # :nodoc:
         @final   = @ending.next_month.beginning_of_month
         @last    = (months_in(@final) - months_in(@initial))
         @from    = starting_time_for(@page)
-        @to      = @from.next_month
+        @to      = @from.next_month.beginning_of_month
       end
 
       def starting_time_for(page)
-        @initial.months_since(time_offset_for(page))
+        @initial.months_since(time_offset_for(page)).beginning_of_month
       end
 
       def page_offset_at(time)

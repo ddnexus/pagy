@@ -18,12 +18,12 @@ class Pagy # :nodoc:
         @final   = @ending.next_year.beginning_of_year
         @last    = @final.year - @initial.year
         @from    = starting_time_for(@page)
-        @to      = @from.next_year
+        @to      = @from.next_year.beginning_of_year
       end
 
       # Starting time for the page
       def starting_time_for(page)
-        @initial.years_since(time_offset_for(page))
+        @initial.years_since(time_offset_for(page)).beginning_of_year
       end
 
       def page_offset_at(time)
