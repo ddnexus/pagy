@@ -23,7 +23,7 @@ class Pagy
         end
       # The client may send a non-Hash root_key param (e.g. ?page=2 with the jsonapi root_key 'page'): drop it
       root_key = @options[:root_key]
-      @params  = @params.except(root_key).freeze unless @params.fetch(root_key, {}).is_a?(Hash)
+      @params  = @params.except(root_key).freeze if @params.key?(root_key) && !@params[root_key].is_a?(Hash)
       freeze
     end
 

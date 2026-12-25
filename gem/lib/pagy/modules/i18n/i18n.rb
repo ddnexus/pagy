@@ -36,6 +36,7 @@ class Pagy
       key       += ".#{p11n.plural_for(options[:count])}" if !data[key] && options[:count]
 
       translation = data[key] or return %([translation missing: "#{key}"])
+      return translation if options.empty?
 
       translation.gsub(/%{[^}]+?}/) { options.fetch(_1[2..-2].to_sym, _1) } # replace the interpolation placeholders
     end

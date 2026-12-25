@@ -34,12 +34,32 @@ class Pagy
   autoload :SyncTask,           path.join('tasks/sync')
 
   OPTIONS = {} # rubocop:disable Style/MutableConstant
+  DEFAULT_OPTIONS = ObjectSpace::WeakMap.new
+  STRING_KEYS = %i[page_key limit_key].freeze
+  private_constant :DEFAULT_OPTIONS, :STRING_KEYS
 
   extend Configurable
   include Linkable
   include HelperLoader
 
   attr_reader :page, :next, :in, :limit, :options
+
+  def self.default_options
+    if (cached = DEFAULT_OPTIONS[self])
+      return cached
+    end
+
+    default = {}
+    current = self
+
+    loop do
+      default = current::DEFAULT.merge(default)
+      current = current.superclass
+      break if current == Object
+    end
+
+    DEFAULT_OPTIONS[self] = default.freeze
+  end
 
   protected
 
@@ -65,9 +85,9 @@ class Pagy
   end
 
   def validate_string_values(options)
-    (options.keys & %i[page_key limit_key]).each do |key|
+    STRING_KEYS.each do |key|
       raise OptionError.new(self, key, 'to be String', options[key]) \
-      unless options[key].is_a?(String)
+      if options.key?(key) && !options[key].is_a?(String)
     end
   end
 
@@ -76,17 +96,9 @@ class Pagy
     @request = options.delete(:request) # internal object
     validate_string_values(options)
 
-    default = {}
-    current = self.class
-
-    loop do
-      default = current::DEFAULT.merge(default)
-      current = current.superclass
-      break if current == Object
-    end
-
+    default       = self.class.default_options
     clean_options = options.delete_if { |k, v| default.key?(k) && (v.nil? || v == '') }
-    @options      = default.merge!(clean_options).freeze
+    @options      = clean_options.empty? ? default : default.merge(clean_options).freeze
   end
 
   # Hook module for numeric UI helpers
