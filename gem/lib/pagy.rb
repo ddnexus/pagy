@@ -34,9 +34,8 @@ class Pagy
   autoload :SyncTask,           path.join('tasks/sync')
 
   OPTIONS = {} # rubocop:disable Style/MutableConstant
-  DEFAULT_OPTIONS = ObjectSpace::WeakMap.new
   STRING_KEYS = %i[page_key limit_key].freeze
-  private_constant :DEFAULT_OPTIONS, :STRING_KEYS
+  private_constant :STRING_KEYS
 
   extend Configurable
   include Linkable
@@ -44,21 +43,14 @@ class Pagy
 
   attr_reader :page, :next, :in, :limit, :options
 
+  # Cache the merged DEFAULT of the class hierarchy (thread-safe: always the same frozen hash)
   def self.default_options
-    if (cached = DEFAULT_OPTIONS[self])
-      return cached
-    end
-
-    default = {}
-    current = self
-
-    loop do
-      default = current::DEFAULT.merge(default)
-      current = current.superclass
-      break if current == Object
-    end
-
-    DEFAULT_OPTIONS[self] = default.freeze
+    # rubocop:disable-next ThreadSafety/ClassInstanceVariable
+    @default_options ||= if superclass == Object
+                           self::DEFAULT
+                         else
+                           superclass.default_options.merge(self::DEFAULT).freeze
+                         end
   end
 
   protected

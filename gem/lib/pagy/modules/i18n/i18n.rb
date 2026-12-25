@@ -68,7 +68,7 @@ class Pagy
         if value.is_a?(Hash)
           hash.merge!(dotify_keys(value, "#{key}."))
         else
-          hash[key] = value
+          hash[key] = value.freeze # translate may return it as is
         end
       end
     end

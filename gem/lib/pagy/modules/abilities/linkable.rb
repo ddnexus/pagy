@@ -79,10 +79,8 @@ class Pagy
       opts[:client_limit] && opts[:limit] ? container[limit_key] = opts[:limit] : container.delete(limit_key)
 
       opts[:querify]&.(params) # Must modify the params: the returned value is ignored
-      raw_fragment = opts[:fragment]
-      fragment     = if raw_fragment && !raw_fragment.empty?
-                       raw_fragment.start_with?('#') ? raw_fragment : "##{raw_fragment}"
-                     end
+      fragment = opts[:fragment].to_s
+      fragment = "##{fragment}" unless fragment.empty? || fragment.start_with?('#')
 
       compose_url(opts[:absolute], opts[:path], params, fragment)
     end
