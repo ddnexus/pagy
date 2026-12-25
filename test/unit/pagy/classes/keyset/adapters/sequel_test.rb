@@ -87,6 +87,12 @@ describe 'Pagy::Keyset::Adapters::Sequel Specs' do
       _(casted[:birthdate]).must_equal Date.new(2023, 1, 1)
       _(casted[:name]).must_equal 'Test'
     end
+
+    it 'raises ArgumentError on uncastable values' do
+      host.keyset = { birthdate: :asc }
+
+      _ { host.send(:typecast, { birthdate: 'not-a-date' }) }.must_raise ArgumentError
+    end
   end
 
   describe '#ensure_select' do

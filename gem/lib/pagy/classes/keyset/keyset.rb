@@ -94,7 +94,7 @@ class Pagy
     # Decode the page, restarting from the first page if it is missing or malformed
     def assign_page
       cutoff        = Keyset.decode(@options[:page])
-      @prior_cutoff = cutoff if cutoff.is_a?(Array) && cutoff.size == @keyset.size && bounded?(cutoff)
+      @prior_cutoff = cutoff if valid_cutoff?(cutoff)
       @page         = @options[:page] if @prior_cutoff
     end
 
@@ -146,9 +146,13 @@ class Pagy
       "#{hint} AND (#{query})"
     end
 
-    # Check that no decimal of the cutoff has an exponent that would expand the SQL beyond MAX_DECIMAL_DIGITS
-    def bounded?(cutoff)
+    # Check that the cutoff has scalar values that typecast without expanding decimals beyond MAX_DECIMAL_DIGITS
+    def valid_cutoff?(cutoff)
+      return false unless cutoff.is_a?(Array) && cutoff.size == @keyset.size && cutoff.none?(Enumerable)
+
       typecast(@keyset.keys.zip(cutoff).to_h).each_value.none? { _1.is_a?(BigDecimal) && _1.exponent.abs > MAX_DECIMAL_DIGITS }
+    rescue ArgumentError
+      false
     end
 
     # The prefixed arguments from a cutoff
