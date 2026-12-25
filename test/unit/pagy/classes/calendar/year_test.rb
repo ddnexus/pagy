@@ -63,4 +63,18 @@ describe 'Pagy::Calendar::Year Specs' do
       _(p.send(:page_at, Time.zone.local(2023, 11, 13))).must_equal 1
     end
   end
+
+  # Midnight does not exist on the days that start DST at 00:00: they start at 01:00
+  describe 'DST starting at midnight' do
+    it 'starts and ends each page at the beginning of the year' do
+      Time.zone = 'America/Lima'
+      period    = [Time.zone.local(1994, 5, 5), Time.zone.local(1996, 5, 5)]
+      p1        = build(period: period)
+      p2        = build(period: period, page: 2)
+      _(p1.from).must_equal Time.zone.local(1994, 1, 1, 1)
+      _(p1.to).must_equal Time.zone.local(1995, 1, 1)
+      _(p2.from).must_equal Time.zone.local(1995, 1, 1)
+      _(p2.to).must_equal Time.zone.local(1996, 1, 1)
+    end
+  end
 end

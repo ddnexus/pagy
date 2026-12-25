@@ -65,6 +65,16 @@ describe 'Pagy Specs' do
       _(pagy.options[:page]).must_equal 2      # Override
     end
 
+    it 'caches the frozen defaults per class' do
+      defaults = mock_pagy_class.default_options
+      _(defaults).must_be :frozen?
+      _(mock_pagy_class.default_options).must_be_same_as defaults
+      _(defaults).must_equal({ **Pagy::DEFAULT, val: 10 })
+      mock_pagy_class.new(val: 5)
+      _(mock_pagy_class.new.options[:val]).must_equal 10
+      _(Pagy.default_options).must_equal Pagy::DEFAULT
+    end
+
     it 'filters nil/empty options matching defaults' do
       # If an option is in DEFAULT and passed as nil/empty, it keeps the default
       pagy = mock_pagy_class.new(limit: nil, val: '')

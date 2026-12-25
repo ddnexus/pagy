@@ -1,7 +1,8 @@
-### Changes in 43.8.15
+### Changes in 43.8.16
 
 <!-- changes_start -->
-- Fix the duplicated item name in the Chinese locales (#953)
+- Improve the performance of pagination, URLs and navs (#957)
+- Fix the calendar pages when DST starts at midnight (#956) (Fix #955)
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)

@@ -108,6 +108,10 @@ describe 'Pagy::I18n Specs' do
       _(i18n.translate('pagy.nested.key')).must_equal 'Nested'
     end
 
+    it 'protects the dictionary from changes' do
+      _(i18n.translate('pagy.simple')).must_be :frozen?
+    end
+
     it 'interpolates variables' do
       _(i18n.translate('pagy.vars', name: 'World')).must_equal 'Hello World!'
       # Keeps missing keys intact
