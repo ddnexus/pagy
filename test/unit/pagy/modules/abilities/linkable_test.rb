@@ -159,6 +159,24 @@ describe 'Pagy::Linkable Specs' do
       subject = linkable_class.new(options: { fragment: '#target' })
       url = subject.call_compose_page_url(2)
       _(url).must_equal_url '/foo?page=2#target'
+
+      url = subject.call_compose_page_url(2, fragment: 'top')
+      _(url).must_equal_url '/foo?page=2#top'
+
+      url = subject.call_compose_page_url(2, fragment: 12)
+      _(url).must_equal_url '/foo?page=2#12'
+    end
+
+    it 'passes an empty string to compose_url without fragment' do
+      subject = linkable_class.new
+      subject.define_singleton_method(:compose_url) { |_absolute, _path, _params, fragment| fragment }
+      _(subject.call_compose_page_url(2)).must_equal ''
+    end
+
+    it 'omits page param and query string when page is nil' do
+      subject = linkable_class.new(request_params: { 'page' => '2' })
+      url = subject.call_compose_page_url(nil)
+      _(url).must_equal_url '/foo'
     end
 
     it 'handles custom path' do

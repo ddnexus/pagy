@@ -27,9 +27,12 @@ class Pagy
         return
       end
 
-      @from = [@offset + 1, @count].min
-      @to   = [@offset + @limit, @count].min
-      @in   = [@to - @from + 1, @count].min
+      @from = @offset + 1
+      @from = @count if @from > @count
+      @to   = @offset + @limit
+      @to   = @count if @to > @count
+      @in   = @to - @from + 1
+      @in   = @count if @in > @count
 
       assign_previous_and_next
     end
@@ -46,11 +49,13 @@ class Pagy
     def offset? = true
 
     def assign_last
-      @last = [(@count.to_f / @limit).ceil, 1].max
+      @last = (@count.to_f / @limit).ceil
+      @last = 1 if @last < 1
     end
 
     def assign_offset
-      @offset = [@limit * (@page - 1), MAX_OFFSET].min
+      @offset = @limit * (@page - 1)
+      @offset = MAX_OFFSET if @offset > MAX_OFFSET
     end
 
     # Called by false in_range?
