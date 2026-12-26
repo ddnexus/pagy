@@ -98,7 +98,7 @@ describe 'Pagy::CalendarPaginator' do
     def links_for(params, **offset)
       calendar, pagy, = MockApp::Calendar.new(params:).pagy(:calendar, collection, year: {}, month: {}, offset:)
       urls            = [calendar[:month].send(:compose_page_url, 5), calendar.url_at(Time.zone.local(2022, 5, 15))]
-      [urls.map { CGI.unescape(_1) }, pagy]
+      [urls.map { CGI.unescape(it) }, pagy]
     end
 
     it 'drops it with the page_key set in the Pagy::OPTIONS' do

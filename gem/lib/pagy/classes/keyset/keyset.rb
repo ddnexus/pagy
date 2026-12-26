@@ -30,7 +30,7 @@ class Pagy
       if /::(?:ActiveRecord|Sequel)$/.match?(name)
         # Ensure the adapter is mixed in (lazy load)
         mix_in_adapter(name.split('::').last)
-        return allocate.tap { _1.send(:initialize, set, **) }
+        return allocate.tap { it.send(:initialize, set, **) }
       end
 
       # 2. Handle Factory usage (Pagy::Keyset.new)
@@ -42,7 +42,7 @@ class Pagy
                   raise TypeError, "expected an ActiveRecord::Relation or Sequel::Dataset; got #{set.class}"
                 end
 
-      const_get(adapter).tap { _1.mix_in_adapter(adapter) }.new(set, **)
+      const_get(adapter).tap { it.mix_in_adapter(adapter) }.new(set, **)
     end
 
     # Lazy-include the adapter module
@@ -150,7 +150,7 @@ class Pagy
     def valid_cutoff?(cutoff)
       return false unless cutoff.is_a?(Array) && cutoff.size == @keyset.size
 
-      typecast(@keyset.keys.zip(cutoff).to_h).each_value.none? { _1.is_a?(BigDecimal) && _1.exponent.abs > MAX_DECIMAL_DIGITS }
+      typecast(@keyset.keys.zip(cutoff).to_h).each_value.none? { it.is_a?(BigDecimal) && it.exponent.abs > MAX_DECIMAL_DIGITS }
     rescue ArgumentError
       false
     end

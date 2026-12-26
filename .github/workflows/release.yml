@@ -77,9 +77,9 @@ jobs:
           git merge --no-ff origin/dev -m "Merge branch 'dev'"
 
       - name: Set up ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.351.0
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
 
       - name: Build gem
         run: |

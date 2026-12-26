@@ -29,7 +29,7 @@ class E2eTest < Minitest::Spec
 end
 
 Minitest::Spec.register_spec_type(E2eTest) do |_desc, *_args|
-  caller.any? { _1.include?('/e2e/') } # Check for the /e2e/ directory
+  caller.any? { it.include?('/e2e/') } # Check for the /e2e/ directory
 end
 
 # Final safety net to stop any lingering servers after the entire test suite runs

@@ -11,8 +11,8 @@ blackcandy-org/blackcandy	4428
 pglombardo/PasswordPusher	3225
 CanineHQ/canine	2938
 rubygems/rubygems.org	2439
+manyfold3d/manyfold	2306
 otwcode/otwarchive	2271
-manyfold3d/manyfold	2208
 greasyfork-org/greasyfork	2132
 openjournals/joss	1927
 bullet-train-co/bullet_train	1890
@@ -61,7 +61,7 @@ CultivateLabs/raif	296
 saeloun/miru-web	267
 hostolab/covidliste	252
 yshmarov/moneygun	252
-templatus/templatus-hotwire	248
+templatus/templatus-hotwire	251
 zakariaf/rails-base-app	233
 davidesantangelo/datoji	224
 hackclub/hackatime	215
@@ -84,15 +84,16 @@ chicago-tool-library/circulate	117
 ralixjs/rails-ralix-tailwind	117
 ecosyste-ms/packages	113
 adrienpoly/daisy-on-rails	110
+mikker/nitro_kit	110
 ecosyste-ms/awesome	108
 IcaliaLabs/sepomex	106
 codebar/planner	106
-mikker/nitro_kit	105
 hackclub/stardance	102
 silva96/ai_stories	100
 Arie/serveme	99
 Bishwas-py/deviser-club	97
 davidesantangelo/searq.org	96
+AnjanJ/rails_error_dashboard	95
 kaka-ruto/carpitan	95
 railslink/railslink	93
 rubyforgood/homeward-tails	93
@@ -128,6 +129,7 @@ gitter-badger/kimurai	55
 typesense/typesense-rails	55
 aprendev-com/curso-rails-principiantes	54
 veuelive/veue	54
+AixleHQ/flow	53
 kortirso/pullmetry	53
 rubynor/stemplin	53
 virolea/panoptic	51
@@ -144,6 +146,8 @@ thape-cn/oauth2id	43
 fastruby/points	42
 sbounmy/hongbao_bitcoin	42
 MaMpf-HD/mampf	41
+avo-hq/main.avodemo.com	41
+floriandejonckheere/rsync-ui	41
 spaquet/listopia	40
 geeksforsocialchange/PlaceCal	39
 kuyio/bloak	39
@@ -152,13 +156,13 @@ denny/ShinyCMS-ruby	38
 stephannv/nindika	38
 viktorvsk/saltivka	38
 bensheldon/open311status	37
+parkviet/parkviet	37
 quadziginc/quadzig	37
 gorails-screencasts/infinite-scroll-stimulus-js	35
 greenriver/hmis-warehouse	35
 rubyforgood/abalone	35
 NeedCoolerShoes/needcoolershoes	34
 WhatsOpt/WhatsOpt	34
-floriandejonckheere/rsync-ui	34
 gunbolt/pikoin	34
 kortirso/emailbutler	34
 gambala/rubyshow	33
@@ -184,7 +188,6 @@ runteq/fledge-hub	26
 DFE-Digital/get-into-teaching-app	25
 clayton/modern_queue_dashboard	25
 we-promise/website	25
-AixleHQ/flow	24
 dapi/tasky	24
 govhackaustralia/hackerspace3	24
 helsinki-systems/bbb4nix	24
@@ -221,10 +224,10 @@ vgartg/jammer	19
 gorails-screencasts/hotwire-dynamic-select	18
 marcosvieiraftw/rails-api-quick-starter	18
 parisrb/paris-rb.org	18
+rezoleo/lea5	18
 shota-imoto/grass_chords	18
 tarakish/whiskey_database	18
 olumentary/olubalance	17
-rezoleo/lea5	17
 sc0v/binder	17
 yshmarov/insta2blog.com	17
 Ches-ctrl/Cheddar	16
@@ -270,6 +273,7 @@ dylanfisher/forest	12
 edi-sipka/Blog_App	12
 kenchan/tdnm_blog	12
 masukomi/backup_brain	12
+rex-9/rexone-core	12
 roooodcastro/finance-micromanager	12
 ziher/ziher	12
 DevChallengeIT/devchallenge-platform	11
@@ -282,7 +286,6 @@ gorails-screencasts/learning-path-blog	11
 govuk-forms/forms-product-page	11
 hackclub/forge	11
 maciejb2k/chronlife	11
-rex-9/rexone-core	11
 romkey/I2C-Directory	11
 tasafo/palestras-coletivas	11
 OwnYourData/soya	10
@@ -308,12 +311,14 @@ syncbl/gorilla-server	10
 OneBusAway/onebusaway-deep-links	9
 airslie/renalware	9
 andrepcg/roasted-mail	9
+arunoruto/flake	9
 betagouv/acces-cible	9
 betagouv/collectif-objets	9
 collectiveidea/bender	9
 datauy/ATuServicio	9
 ecosyste-ms/sponsors	9
 excid3/animatedgif.me-v2	9
+hackclub/fallen	9
 katalyst/koi	9
 lnu-norge/lokaler.lnu.no	9
 obsidiansystems/nixpkgs	9
@@ -391,6 +396,7 @@ ministryofjustice/laa-check-client-qualifies	6
 paciowg/pseudo-ehr	6
 pedrocarmona/tailor_made	6
 rodrigotoledo/help_my_net	6
+rubylab-app/iron_admin	6
 tanhongit/ruby_on_rails_6_shop	6
 thape-cn/pp	6
 wathigo/facebook-clone	6
@@ -456,7 +462,6 @@ excid3/webhookmonitor.com	4
 fabaff/nixpkgs	4
 ferdi2005/wikilovesmonuments	4
 galo2099/golaberto	4
-hackclub/fallen	4
 hackclub/journey	4
 hackclub/theplatform	4
 isprambiente/medplan	4
@@ -488,6 +493,7 @@ Active-Travel-Academy/ata-traffic-recorder	3
 Bulletdev/muquirana	3
 DFE-Digital/refer-serious-misconduct	3
 DFE-Digital/register-early-career-teachers-public	3
+Entaina/cream	3
 Fustrate/baseballbot.io	3
 GoldenOwlAsia/rails-view-template	3
 GwG422/octobox	3
@@ -637,6 +643,7 @@ ccastillop/votemosbien	2
 christopherwhitley/movie_picker	2
 cinnamonporridge/food.schi.li	2
 co-cddo/future-data-architecture	2
+code-master-it/MOVARA	2
 convus/convus_webapp	2
 coreyoconnor/nixpkgs	2
 corsego/157-pagy-calendar	2
@@ -660,6 +667,7 @@ gabrielaellen/itjobs	2
 ger619/mseal-rails	2
 gorails-screencasts/635-enhancing-rails-scaffold-generator	2
 gorails-screencasts/devise-referrals-with-refer-gem	2
+hanuschka/consul	2
 hieulebkdn/beans-connecta	2
 hieumai1905/ecommerce-ruby-on-rails	2
 hjoseph96/mb_webtoon_api	2
@@ -716,11 +724,13 @@ sho7650/heroku_ruby_0124	2
 siraben/nixpkgs	2
 sk8higher/vitebsk-site	2
 smaller-world/happytown.life	2
+ssherman/the-greatest	2
 stepbrobd/nixpkgs	2
 swobspace/rails-playground	2
 taoliu12/artgallery-react-rails	2
 texpert/rails_6_rss_reader	2
 the-guitarman/rubyonrails_website_crawler	2
+theiereman/gameble	2
 theiereman/rate-my-mouth	2
 tranquangvu/go-rails-api	2
 tsmd/decomoji-manager	2
@@ -789,6 +799,7 @@ GoodWork0903/ruby_shop	1
 Grigore-George-Mihai/default_template_r8	1
 Grigore-George-Mihai/grape_template_r8	1
 Grigore-George-Mihai/hybrid_template_r8	1
+HenriqueMorato/caramelo	1
 Humayon470/ecommerce_ems	1
 ICC4103-202010-WebTech/course-project-jcastro-rlemay	1
 IUBLibTech/filmdb_rails6.1	1
@@ -797,6 +808,7 @@ Iank-code/Pdf-Books-Store	1
 Ithanil/greenlight	1
 JARVIS-VOVA/infumable-english	1
 JL0209/madmin-rails	1
+Jabidahs-Creations-Systems/gumroad	1
 JaclynCodes/gumroad	1
 JamesAndresCM/Hotwire-Xclone	1
 JamesAnunda/otwarchive	1
@@ -819,6 +831,7 @@ Kranzes/nixpkgs	1
 KulikElena/training-store-example	1
 LeoTsiakas/Running-tracker	1
 LeshaSivv/QueAsk	1
+Lhosb/vibe-doctor	1
 LinnikV/TrueMeteo	1
 LinnikV/igallery	1
 M4T4/alyum	1
@@ -851,6 +864,7 @@ Pedrocarvl/pi-biblioteca-escolar	1
 PierreLouisFuron/a-table-ruby	1
 Plantere/book-store	1
 Pranesh-Shrestha/RUBY-maybe	1
+Princemachiavelli/nixpkgs	1
 Private-Universe/PasswordPusher	1
 Psuedoyoda/DC_smokeFree	1
 QPC-github/octobox	1
@@ -883,6 +897,7 @@ Siyanda/learnertodriver	1
 SmithWebDev/BasicBlog	1
 SmithWebDev/Social	1
 Sofia-Itusaca/ShopCenter	1
+SubhrajyotiSen/nixpkgs	1
 Surfndez/octobox	1
 SwitchDreams/dreams-saas-template	1
 SzymonNastaly/maincourse	1
@@ -939,6 +954,7 @@ awesome-academy/Naitei_ruby_01_10_2024_to_do_task	1
 awesome-academy/R-Chatroom	1
 awesome-academy/oe60-naitei10-7-soccer-fields-management-system	1
 azurespheredev/CosHub	1
+b0x207/system	1
 balajiRRK/osu-course-catalog	1
 bastaynav/nixpkgs	1
 bb2020/nixpkgs	1
@@ -1013,6 +1029,7 @@ ericstlouis/rails-ecom	1
 ernepazzo/virtual_storage_pazzo	1
 erozas/buk	1
 esc-ai-dev/monies	1
+ethernet8023/nixpkgs	1
 euclid1990/rails-builder	1
 examosa/nixpkgs	1
 ext-nomad/rubygems	1
@@ -1026,6 +1043,7 @@ fetchly/rails_test	1
 ffscalco/rails-fullstack-template	1
 fgaz/nixpkgs	1
 figsoda/nixpkgs	1
+filippoliverani/oarbeat	1
 flightcontrol-demos/rails-bullet-train	1
 fralps/pastel-api	1
 fwolfst/farsharing	1
@@ -1037,7 +1055,6 @@ gorails-screencasts/intersection-observer-api	1
 gotoshota0116/koresuki	1
 guilhermecaixeta/multi-tenant-application	1
 h7x4/nixpkgs	1
-hanuschka/consul	1
 hanxu27/mod5-backend	1
 haotruong2204/anki-gpt	1
 heino17/tiddlyhost-wikiwise	1
@@ -1078,10 +1095,12 @@ jpas/nixpkgs	1
 junction-codes/junction	1
 jusondac/company-hub	1
 kakada/event_base_surveillance	1
+kalebpace/nixpkgs	1
 khanstutorial/Greenlight_Custom	1
 khasinski/tabdevs.pl	1
 knedlsepp/nixpkgs	1
 kojjob/baobab	1
+kolaente/nixpkgs	1
 kouyk/nixpkgs	1
 kstratis/realtorpms	1
 kuei0221/tweet-demo	1
@@ -1095,6 +1114,7 @@ leolivares/leolivares	1
 lequangcanh/rails_base_api	1
 linsui/nixpkgs	1
 ljharb/best-practices-badge	1
+llceejll/docuseal	1
 logicrelay/relay_ui	1
 louisedungca/stock-trading-app	1
 lsa-mis/mi_classrooms	1
@@ -1154,6 +1174,7 @@ ndrshnsn/mlo_web	1
 neg-serg/nixpkgs-slim	1
 neonwatty/test_meme_flow	1
 netsphere-labs/bonsaiERP3	1
+next-tms/tms	1
 nguyendondong/rails7	1
 nguyendondong/rails_ecommerce	1
 nguyensiviet1999/ElearningSystem	1
@@ -1170,6 +1191,7 @@ owavreille/EasyRemplacement	1
 pablodonalisio/prela	1
 paulschreiber/houseconcerts	1
 pawpengaga/Rails-Twitter-Clone	1
+pdxhackerspace/event-manager	1
 pedro-donoso/clon_twitter	1
 pedrorivaspaz/criminal_hunter	1
 pedrorivaspaz/fiscal_flow	1
@@ -1181,6 +1203,7 @@ pkindalov/sport-news-api	1
 plizarraga/finance-tracker-rails	1
 polaris-fullstack/cockatoo	1
 praduca/nixpkgs	1
+preston/bibler	1
 prosenjit98/vedic_mechanics	1
 pulibrary/lockers_and_study_spaces	1
 pupi94/myblog	1
@@ -1200,6 +1223,7 @@ rtuszik/dawarich	1
 rubykytam/CosHub	1
 rwxd/nixpkgs	1
 salahhazaea/maybe	1
+sametpolat7/kleomarcus	1
 samsohn28/vitasana	1
 saschagrunert/nixpkgs	1
 scbq/tweet_app	1
@@ -1225,7 +1249,6 @@ sobanakram/rails-template	1
 soham-tejani/HATEOAS-demo	1
 soywod/nixpkgs	1
 squancey88/amicis_in_conflictu	1
-ssherman/the-greatest	1
 stainless-chief/h-izumo-navi	1
 stevenpy/Laci	1
 stewartm12/photo-website	1
@@ -1244,6 +1267,7 @@ tetyanago2023/rails7_weight_tracking	1
 thadeusdev/ecomm	1
 the-spectator/day_in	1
 timothyklim/nixpkgs	1
+toboter/adgb	1
 tommideso/Progetto_LabASSI	1
 topi-log/talk-deck	1
 tpwrules/nixpkgs	1
@@ -1257,6 +1281,7 @@ tuoanhnt95/Photo-review-6	1
 tvararu/govuk-mockup-kit	1
 uiltonlopes/wp-consumer	1
 unasuke/draft-chamber	1
+usama-codes/adaptive-user-interfaces	1
 usertam/nixpkgs	1
 valasek/findacoach	1
 vantung2102/Assignment	1
@@ -1306,6 +1331,7 @@ zulhfreelancer/rimy	1
 3kho/flavortown	0
 3kho/stardance	0
 3rror/wmt_forum_project	0
+3zcurdia/dip	0
 4e4c52/Pokedex	0
 5aaee9/nixpkgs	0
 5anchezzz/gifs	0
@@ -1366,6 +1392,7 @@ AlexMoraCardona/SGW	0
 AlexSSY/bloggy	0
 AlexSSY/dashboard	0
 AlexSSY/tera	0
+Alexandru2984/ruby	0
 Alexis026-Ae/app_auto	0
 Alexskq/blog_Test	0
 Alice932/bookstore	0
@@ -1412,6 +1439,8 @@ AnthonyWrather/e-commerce-rails7	0
 Anton-4/nixpkgs	0
 Anton-Sikorski/Pokemon-Trainee	0
 Anton921/ror_test_anton	0
+AntrimCreek/maglevcms-redirects	0
+AntrimCreek/maglevcms-snapshots	0
 AnzoBenjamin/health_project	0
 AppEasier/octobox	0
 AppleJamp/OSU-SP-R23167	0
@@ -1480,6 +1509,7 @@ BinhNguyenDang/Docker-Compose-Turbo-chat	0
 BinhNguyenDang/turbo_chat_deployment	0
 Bishoy-Samwel/stories	0
 BlancoDaniel/FCT	0
+BluePointeIt/Inkfreedoc	0
 BlueSkyForever/docuseal	0
 Bob-Kyle-Rosales/photostocksz	0
 BobWalsh/1plus	0
@@ -1521,6 +1551,7 @@ Carlos-Cardenas-Bravo/the_rial_news	0
 CarlosCastanedaDev/family-tree	0
 CarlosLeonCode/projct-blog-on-rails-7	0
 Cephaz/TalentTrack	0
+ChanningHe/nixpkgs	0
 Charlette-Tulod/cinemania	0
 CharlieIGG/Cookpendium	0
 ChaseDow/senior_capstone	0
@@ -1528,6 +1559,7 @@ ChienLeAmcolab/tool_sale	0
 ChoiceG/ShopMe	0
 ChowKLB/synth-archive	0
 ChrisBarthol/boardgame_app	0
+ChrisCroc/nine_to_fine	0
 ChrisPattison/nixpkgs	0
 Christophertav/notifications_stream	0
 Cinthia-Condori/proyecto_contrucion_fin	0
@@ -1535,6 +1567,7 @@ CircuitData/circuitdatamaterials	0
 Cision-DevOps/PasswordPusher	0
 Citizen-Caesar/DisplayWebRoRrender	0
 Citizen-Caesar/ror_2024_m5_extwitter	0
+Codalio-Suman-test/codalio-webapp-snapdo-clone	0
 CodeAstra/catchup-nivas1907	0
 CodeBoxxTechSchool/quebec.dev	0
 CodeHospital/bbc-farsi	0
@@ -1560,6 +1593,7 @@ DASTOVEK/maybe	0
 DCsunset/nixpkgs	0
 DFE-Digital/access-your-teaching-profile	0
 DFE-Digital/data-allowances-prototype	0
+DFE-Digital/early-years-foundation-recovery-dotnet	0
 DFE-Digital/find-placement-schools	0
 DFE-Digital/get-into-teaching-interface-api	0
 DFE-Digital/help-for-early-years-providers	0
@@ -1595,6 +1629,7 @@ DavidWagner17/Yumon	0
 Dbachtiar/rails_api_base	0
 Ddelightcodelink/ddelightruby	0
 Deadtargaryen/E-Commerce-with-Ruby-on-rails	0
+DeeUnderscore/nixpkgs	0
 Delta-Pion/Ruby-Ecommerce-App	0
 Denivelle/icy-back	0
 DenzoNL/nixpkgs	0
@@ -1624,6 +1659,7 @@ Doan1412/sample_app	0
 Doe-kihoon/intro_first	0
 Dongkey-Dev/operation-api-rails	0
 DotEsparto1/blog	0
+Dotnet-Community-DRC/openproject	0
 Dsantiagomj/maybe	0
 Dubovtsov/d-certificate	0
 Dubovtsov/inventory	0
@@ -1718,6 +1754,7 @@ GircysRomualdas/det-web	0
 GircysRomualdas/interstart-web-rails	0
 GircysRomualdas/rails-blog	0
 GittavanderPol/shared_library	0
+Globalinitiatives/openproject	0
 GoeFong/Final_1122023	0
 Goku-San/TwitterLikeApp	0
 GoldsteinE/nixpkgs	0
@@ -1783,6 +1820,7 @@ Iank-code/Inventory-Management-Rails	0
 IhorMok/url_shortener	0
 ImMPrada/csv_challenge	0
 Incredibuild-RND/avo	0
+Industrial/nixpkgs	0
 Infinidoge/nixpkgs	0
 Intebec/intebec-docuseal	0
 IratxeGarrido/rails-ecomm	0
@@ -1812,6 +1850,7 @@ JaclynCodes/rubygems.org	0
 JacobShaeffer/sscc	0
 JairoFR/clon_X	0
 Jakub-Ignatowicz/stock-quotes-api	0
+JanaDrive/docuseal	0
 Janik-Haag/nixpkgs	0
 JasonKretzer/convenient-blog	0
 JavaKoala/career_tracker	0
@@ -1907,6 +1946,7 @@ LEARNAcademy/learn-practicum	0
 Lainuz/twitterclon	0
 LanthosOps/miru-web	0
 Lara500/MediBooker	0
+Larinoffski/QueryDock	0
 Larisa-Romero/registro-docente	0
 LeManhCuong35/rails_project	0
 LearningTigers-Sdn-Bhd/eventz-flow-backend	0
@@ -1993,6 +2033,7 @@ Mattlk13/octobox	0
 Mattlk13/rubygems.org	0
 MauricioAbril-symplifica/Crecimiento_Personal	0
 MauricioNC/earthquakes_api	0
+MaxRink/sure	0
 Maxibunny/Daily-Bugle_24	0
 Maxibunny/site_24	0
 MaximeLagresle/-blog_curation	0
@@ -2111,6 +2152,7 @@ OmarMWarraich/ror-oauth-api-authentication	0
 OmarMWarraich/ror-omniauth-server-client	0
 OmarMWarraich/ror-outh-doorkeeper	0
 OmarMWarraich/ror-url-shortener	0
+OneWeb-LLC/docuseal	0
 Ophelos/pagy-cursor	0
 Optiknerd/greenlight	0
 OrceMaceski/react-on-rails-api	0
@@ -2185,6 +2227,7 @@ RP-Guruh/gym_fitness_system	0
 RP-Guruh/online_course	0
 RResendes/beta-blog	0
 RSalgado-dev/finance-manager	0
+RTUnreal/nixpkgs	0
 RadioRadion/cardmonkey	0
 RaggedStaff/openfoodnetwork	0
 RaghavSood/nixpkgs	0
@@ -2197,6 +2240,7 @@ RaptorialThing/fit4kz	0
 RaufAfzal/Staunch-ROR	0
 Raushan998/shram-sangam	0
 RayNawara/avo-3-admin-panel	0
+Regnirps/bob-sign	0
 RezaNurRochmat13/RESTful-API-Blog-using-Rails	0
 Riatstars/ruby-tut2-blog-gorails	0
 RichStone/balagame	0
@@ -2205,6 +2249,7 @@ RichStone/socialgames.cc	0
 RickHPotter/nfe_handler_maino	0
 RickHPotter/siedos_rh.rb	0
 RikersMax/diploma_project	0
+Robben-Media/docuseal	0
 Rokralio/vendelo	0
 RoleModel/ahoy_captain	0
 RomaKul/AskIt	0
@@ -2266,8 +2311,10 @@ Seymour-ye/note_titans	0
 Shadilc7/post-pilot	0
 ShadowRZ/nixpkgs	0
 Shemberko/nemo	0
+Shion-Serizawa/ruby-rails-ecs-learn	0
 ShipilovS/flutter-app-back	0
 Shopify/roundhouse	0
+Shopify/roundhouse-1	0
 ShroukAbozeid/avo-admin-bugs	0
 Shubhamdev9229/Ecommerce_app_ruby	0
 Shweta-verma12/Authentify	0
@@ -2303,6 +2350,7 @@ SumanCodalio/codalio-webapp-snapdo	0
 Sunriseaiteam/maybe	0
 SuperDupr/builder	0
 SuperSamus/nixpkgs	0
+Superintelligence-org/gumroad	0
 Surik3415/code_snippets	0
 Surik3415/interactors	0
 Suyasshhchaudhary/Carpool	0
@@ -2310,6 +2358,7 @@ Suyasshhchaudhary/bai	0
 SylvainCavalier/rails-vue-tailwind	0
 Synxsystemtool/maybe	0
 Sythsaz/maybe	0
+TUM-DSE/nixpkgs	0
 TakanoriShima/raita	0
 Takuya-Miyazaki/rubygems.org	0
 TalariaSoftware/somebadapples	0
@@ -2323,6 +2372,7 @@ Technius/nixpkgs	0
 TechnoServe/soil-nutrition-chatbot	0
 TelosLabs/rails-world-tropical-rails	0
 TeofilC/nixpkgs	0
+Tervara-Group/openproject-pmo	0
 ThaiKhacDuoc/sample_app	0
 Thaneshkumar-P/Blogs_Application	0
 ThangHD082002/sample_app	0
@@ -2358,6 +2408,7 @@ TruongLeTrule/rails_tutorial	0
 Trustinbtc999-hue/docuseal	0
 Tryweirder/octobox	0
 Tsmore/bookers2-v3	0
+TurtleMcTurtle/openproject	0
 Tyndall-Network/maybe	0
 UANDES-4103-201910/course-project-bravo-torres-1-2	0
 Ukaypromise/ecomm-store	0
@@ -2393,6 +2444,7 @@ VuXuanBac/RubyRails	0
 VulcanoBr/SpaToPet_BR	0
 W95Psp/nixpkgs	0
 WADI31dev/bullet_train_template	0
+WadydX/docuseal	0
 Wardormeur/pathOfLearning	0
 Weathercold/nixpkgs	0
 Wikator/MyWebsite	0
@@ -2534,6 +2586,7 @@ alejosoldp97/PruebaTecnicaBack	0
 alekseysidorov/nixpkgs	0
 alerque/nixpkgs	0
 alessandro54/wowstats-api	0
+aleto44/sure	0
 alevy/nixpkgs	0
 alex-nt/nixpkgs	0
 alexandra-lezcano/museum-app	0
@@ -2556,6 +2609,7 @@ alinnow/nixpkgs	0
 alis-khadka/learning-hotwire	0
 allen4m/marketing	0
 allen4m/maybe	0
+allure-rocks/allure	0
 altherlex/firekamp	0
 alunduil/nixpkgs	0
 alutsu/tenditudo	0
@@ -2591,6 +2645,7 @@ andrew-kh8/Event-Man	0
 andrew-kh8/Forms	0
 andrew-kh8/chairmansmap	0
 andrewcottage/poor_man	0
+andrewfader/best-practices-badge	0
 andrewfoster73/catalogue_cleanser	0
 andrewhwaller/phlex-demo	0
 andygongea/vulnerable-by-design	0
@@ -2607,6 +2662,7 @@ ankhers/nixpkgs	0
 ankitchachada/imdb	0
 ankurgera/movie_review	0
 ankushjadevv4tech/google_oauth_jumpstart	0
+anntnzrb/nixpkgs	0
 anon0mys/character-tracker	0
 anonychun/sono-web	0
 anoosh96/esignature	0
@@ -2636,10 +2692,12 @@ archetype2142/hoodooart	0
 archiesmuts/kimidropsapin	0
 arikgrahl/nixpkgs	0
 arish-me/pennybucket	0
+aristha/openproject	0
 arjan-s/nixpkgs	0
 arkdy/excavators_crew	0
 arknamal/staunch-task	0
 armaaniel/steak-and-eggs	0
+armandmgt/selvan	0
 armando1339/questioner	0
 armanmoradi/blog	0
 armanmoradi/url_shortener	0
@@ -2728,6 +2786,7 @@ awesome-academy/ruby_practice_2024_ecommerce_2	0
 awesome-academy/ruby_practice_2024_library_management	0
 awesome-academy/ruby_practice_library_management_2	0
 axelopez/search-table-stimulus	0
+axelsimon/nixpkgs	0
 axmad386/ruby-blog	0
 aycanirican/nixpkgs	0
 ayrt-n/find-that-chef	0
@@ -2804,6 +2863,7 @@ blinded93/Farkle	0
 blinded93/esculent-methods-jquery	0
 blinded93/hm-api	0
 blinded93/latest-farkle	0
+blitzy-public-samples/angular_openproject	0
 blkout-hd/yesyoucant	0
 blm768/nixpkgs	0
 bluesnotred/grape-pagy	0
@@ -2857,10 +2917,12 @@ bullet-train-pro/bullet_train-billing-umbrella_subscriptions	0
 bullet-train-pro/bullet_train-billing-usage	0
 bumplzz69/octobox	0
 burhan-sabir-brainx/chat_app_with_capistrano	0
+burntsteam/maybe	0
 byellokore/poke	0
 byellokore/snippets	0
 byhbt/vocabulary	0
 bzizou/nixpkgs	0
+c0deaddict/nixpkgs	0
 cabdishakurr/kulan-greenlight	0
 cabinetoffice/fb-editor	0
 cachix/nixpkgs	0
@@ -2887,6 +2949,7 @@ cast3/caso-tamizaje	0
 catalysync/coliving	0
 cct08311github/openproject	0
 cdhagmann/comm-unity	0
+cecomp64/altair-observatory-system	0
 cedricdekimpe/bdlib	0
 centromere/nixpkgs	0
 cesareferrari/blog	0
@@ -2908,6 +2971,7 @@ charlycoste/nixpkgs	0
 charminhirpara/food_demo	0
 charminhirpara/food_demo-main	0
 chepyego/Rembo-Book	0
+chessai/nixpkgs	0
 choedak94/blopo	0
 chordtoll/nixpkgs	0
 chosen67one-source/Imperyn-	0
@@ -2920,6 +2984,7 @@ chrystalme/imdbc	0
 chvp/nixpkgs	0
 cimm/nixpkgs	0
 cioannid/fishing	0
+ciocan/canine	0
 ciscoLegrand/cAdmin	0
 ciscolive/redis_web_manager	0
 cjab/nixpkgs	0
@@ -2932,6 +2997,7 @@ clerie/nixpkgs	0
 clhodapp/nixpkgs	0
 clinicachile/oftamologia-clinica	0
 clirdlf/ip_monitor_sidekiq	0
+cloud-in-a-bottle/bottled-sure	0
 cloudartisan/shortstop	0
 cmacrae/nixpkgs	0
 cmm/nixpkgs	0
@@ -2962,6 +3028,9 @@ corey-schneider/soul-building	0
 corpix/nixpkgs	0
 cptthura-alt/maybe	0
 craigem/nixpkgs	0
+craigmcn/bookshelf-api	0
+craigmcn/bookshelf-islands	0
+craigmcn/community_bookshelf	0
 crmne/nixpkgs	0
 crmne/rubyevents	0
 crnnbrg/goghtoshop	0
@@ -2973,6 +3042,7 @@ crsantanag/m6d3	0
 crsantanag/r4	0
 crsantanag/r4render	0
 cs-vansh/Blog_RubyOnRails	0
+csille00/finance-dashboard	0
 cuongnc0211/investment_owl	0
 cuongnc0211/minimal_blog	0
 cuongnc0211/sach_hiem	0
@@ -2981,6 +3051,7 @@ cvandermeer/assignment	0
 cyfronet-fid/marketplace-euro-cc	0
 cyfronet-fid/whitelabel-marketplace	0
 cyounkins/nixpkgs	0
+cypher/avo	0
 cyu/avo-test	0
 d2ndjim/ecomm	0
 d4nQw3rty/onlinestore	0
@@ -3133,6 +3204,7 @@ dnosauro/Domando	0
 dohungthinhtin/ChineseCourse	0
 domaincrisman/gotuts	0
 domaincrisman/vendelo	0
+dominikknafelj/ContentSpiel	0
 doncan-orozco/openpokedex	0
 doncan-orozco/papyro	0
 donkolorand/greenlightxx	0
@@ -3157,6 +3229,7 @@ drozddmitriy/book_store	0
 drskinner/cbm-magazine-index	0
 drupol/nixpkgs	0
 dschmura/butterflown	0
+dschmura/chmurafamily	0
 dschmura/humbledaisy_web	0
 dschmura/mi_locations	0
 dschmura/modelrails_base	0
@@ -3167,6 +3240,7 @@ dsp-testing/apply-for-teacher-training	0
 dsp-testing/dependabot-core-6303	0
 dsp-testing/openproject	0
 dstengele/nixpkgs	0
+dts-hosting/data-toolkit	0
 duament/nixpkgs	0
 dubesoftware/fishing	0
 ducbm-2610/sample_app	0
@@ -3264,6 +3338,7 @@ eskytthe/nixpkgs	0
 estebansa19/online-bookstore-project	0
 estiens/rails-gpt4-integration	0
 estiens/stimulus_reflex_expo	0
+eswan21/PropertyCompanion	0
 ethanliu24/beatstore	0
 ethorsoe/nixpkgs	0
 ethvnw/com4525-genesys	0
@@ -3273,6 +3348,7 @@ evanliewer/dashy	0
 evanliewer/harmony	0
 evanliewer/tundra	0
 evanrichter/nixpkgs	0
+evergentic/docuseal	0
 evils/nixpkgs	0
 ewertoncodes/contact_list_app	0
 ewilkinsiii/social-media-api	0
@@ -3309,8 +3385,10 @@ felipetruman/sure	0
 felipezingoni/ZinmaSeeds2	0
 felix1251/car-auction-platform	0
 felixalbrigtsen/nixpkgs	0
+felixgao-0/stardance	0
 felixsinger/nixpkgs	0
 fellakmoh876/list-narrow	0
+fercreek/rails_api_base	0
 fercreek/rails_api_base_example	0
 ferdianafza/RailsApiDemo	0
 fernandodxx/Blog-path	0
@@ -3356,6 +3434,7 @@ frankyz21/sms-notifications	0
 freakingnothing/movie_listing	0
 freakingnothing/todoleaf	0
 fredbanda/eunnyecomm	0
+freddyrendon/helpdesk	0
 freemanlabstx/outscope	0
 fricklerhandwerk/nixpkgs	0
 frogamic/nixpkgs	0
@@ -3436,6 +3515,7 @@ goertzenator/nixpkgs	0
 gogamar/immoweb	0
 gotcha/nixpkgs	0
 gouravratod12/MyDiary	0
+gracicot/nixpkgs	0
 graham33/nixpkgs	0
 grail69/learning-path-blog	0
 grammatek/pedi	0
@@ -3465,6 +3545,7 @@ habibabakr4/Transportation_Management_System_v2	0
 hack4impact-rutgers/gc	0
 hackclub/heist-old	0
 hackclub/pyramid-scheme-v3	0
+hackclub/survive	0
 hacker1024/nixpkgs	0
 hackertjevanmijnvoeten/maybe	0
 hafsamarryum/Instagram-Project	0
@@ -3517,6 +3598,7 @@ heidless-stillwater/bullet_train_test_0	0
 heitorPB/nixpkgs	0
 helpotters/helpotters	0
 helsinki-systems/nixpkgs	0
+hendra/rails-saas-kit	0
 hendragunz/sleep-tracker	0
 hendrikstill/nixpkgs	0
 henryaj/journalizer-web	0
@@ -3528,6 +3610,7 @@ heyJoshLee/delanoSaaS	0
 hibikipr/manyfold	0
 hieuduy0212/sample_app	0
 himanshnigam/Language-App	0
+himudx0-prog/nixpkgs	0
 hinkoulabs/playlist_app	0
 hinzahawa/greenlight-master	0
 hira-iqbal/law_point	0
@@ -3535,6 +3618,7 @@ hira-iqbal/rails_blog	0
 hirano2018/Tasklist	0
 hirukah1/polis	0
 hiudtcmd02/sample_app	0
+hmac/nixpkgs	0
 hmasila/contact_app	0
 hoangbachilt/Database_Tour	0
 hoangmv-sbt/ecom	0
@@ -3609,6 +3693,7 @@ imageaid/ourayteacherfund	0
 imjufu/chefyum	0
 imlonghao/nixpkgs	0
 imlukedewitt/new-abify	0
+impactyogi/theodinproject	0
 implr/nixpkgs	0
 imrbp/rails_blog	0
 imuli/nixpkgs	0
@@ -3657,6 +3742,7 @@ jags11/PCBKart	0
 jalrax/rails-api-project	0
 jameswedwards/LogicGlass-Application	0
 jameswilliamiii/drive50	0
+jamiemccarthy/playempire	0
 janczizikow/xodoki	0
 jasl/dephy-relay	0
 jasnow/black_candy	0
@@ -3692,6 +3778,7 @@ jcrone/one_man_warehouse	0
 jdar/govtforthe100percent	0
 jdavee/lbg_brewfest	0
 jdepumpo/advisory.travel	0
+jdpsgitrepo/docuseal	0
 jecaro/nixpkgs	0
 jeff-french/bullet_train_parent_child_teams_demo	0
 jefferson-joe-mendoza-vega/UNIRED	0
@@ -3710,11 +3797,13 @@ jeturing/docuseal	0
 jewlmils/trading-app	0
 jfchevrette/nixpkgs	0
 jfederico/bbb-app-rooms	0
+jficz/nixpkgs	0
 jgeofil/maybe	0
 jguijarro11/aprendev_ruby-on-rails	0
 jguzman277/carleasematchmaker	0
 jguzman277/sampleapp	0
 jhsu802701/rubygems.org	0
+jhvst/nixpkgs	0
 jingjielim/photos-api	0
 jisuanjixue/work_view	0
 jjjessen/doorkeeper_sample	0
@@ -3787,10 +3876,13 @@ josuelandero13/health-hairy	0
 jpetrucciani/nixpkgs	0
 jpmansillaa/twitter	0
 jpraczyk/nixpkgs	0
+jprbom/openproject	0
+jraygauthier/nixpkgs	0
 jrcech/blogger	0
 jrobsonchase/nixpkgs	0
 jromainkrupa/boring_scraping	0
 jromainkrupa/roofters.pro	0
+jshholland/nixpkgs	0
 jslight90/nixpkgs	0
 jtapia/rails-stimulus-tailwind	0
 jthulhu/nixpkgs	0
@@ -3909,6 +4001,7 @@ kojjob/parla	0
 kolbykiernan/ecomm	0
 koleshkos/InstaClone	0
 koliuk/loan-sim	0
+kolloch/nixpkgs	0
 kolyanjy/bookstore	0
 konradmalik/nixpkgs	0
 konradrogala/what-to-cook	0
@@ -3925,6 +4018,7 @@ kuangbuckk/learning-path-blog-rails	0
 kubatron117/osu-ror2-project	0
 kubkon/nixpkgs	0
 kue-ipc/yuzakan	0
+kuetemeier/nixpkgs	0
 kumaku64/kadai-microposts	0
 kumaku64/kadai-tasklist	0
 kunalchauhan6969/gumroad	0
@@ -3948,6 +4042,7 @@ lassembleuse/poles-ess-website	0
 lbarroeta/starter-template	0
 lcamilov7/sell-it	0
 lcs-al/pop_menu_project	0
+lead-intelligence/rails-template	0
 leandro4979-hub/greasyfork	0
 learn-academy-2023-golf/learn-practicum-el-capitan	0
 learn-academy-2023-golf/learn-practicum-magical-hackers	0
@@ -3969,6 +4064,7 @@ leona-ya/nixpkgs	0
 lesm/ilv-store	0
 lestairon/hoytrabajas-prueba	0
 lexcrowl3y/ecomm	0
+lightRain0629/atlantis	0
 likelionwork1/pag	0
 likelionwork1/pagination	0
 lillccian/good-nite	0
@@ -3986,6 +4082,7 @@ liscanojose/frogmi	0
 lizardcrimsonite/2024_x_tweet	0
 lockejan/nixpkgs	0
 logan12358/nixpkgs	0
+loganw/sure	0
 logi168/corsego	0
 longpika/longpika	0
 lopsided98/nixpkgs	0
@@ -4028,8 +4125,10 @@ lzszt/nixpkgs	0
 m-bdf/nixpkgs	0
 m-hassaan-habib/diet-planner	0
 m1chaell0/todo_app	0
+m1cr0man/nixpkgs	0
 m7madmagdy/promotable	0
 m7marius7/emarket	0
+maangie/mystore	0
 mabdullah1010/paperclip-document-management-rails-s3	0
 mabubakarAR/jobify	0
 macalinao/nixpkgs	0
@@ -4100,6 +4199,7 @@ mateuszbialowas/ogloradar	0
 mateyr/sisprenic	0
 matheusvetor/municipe	0
 matsuo-haruhito/docs-portal	0
+mattchrist/nixpkgs	0
 matteoredz/prosopite-ui	0
 matthewblott/northwind-rails-hotwire	0
 matthieuclor/holidayHome	0
@@ -4154,6 +4254,7 @@ mfrischknecht/nixpkgs	0
 mfsch/nixpkgs	0
 mgd1992/Vendel-o	0
 mgd1992/ecomm	0
+mguilarducci/ermida	0
 michaelBelsanti/nixpkgs	0
 michaelDpierce/super-nda-service	0
 michaelglass/nixpkgs	0
@@ -4195,9 +4296,11 @@ miritih/Spiderbot	0
 mirzalazuardi/kal_multi	0
 mirzalazuardi/project_homey	0
 misumisumi/nixpkgs	0
+misuzu/nixpkgs	0
 mittal-akansha/devise-devise-jwt	0
 miuirussia/nixpkgs	0
 mjdefrank/rec_ball_manager	0
+mkosmo/encampment-manager	0
 mkrul/bullet_train_boilerplate	0
 mkrul/pet-registry	0
 mlbright/notes	0
@@ -4215,6 +4318,7 @@ mohnstrudel/shabance	0
 mohnstrudel/transmogram	0
 moinakb001/nixpkgs	0
 mongabay/reforestation-catalogue	0
+moni-dz/nixpkgs	0
 monierr/movies-assignment	0
 monteon/learning-path-blog	0
 monteverdetico/upgraded-spoon	0
@@ -4228,6 +4332,7 @@ morganjlopes/supportnow-v2	0
 morganjlopes/wishlist-atlantaangels	0
 mouche40/maybe-finance	0
 moura-carlos/webbit	0
+movefasta/nixpkgs	0
 moxvallix/craftology	0
 moyela/blog	0
 mpisanko/coin-jar	0
@@ -4275,12 +4380,14 @@ nandhasuhendra/wallet-service	0
 naort-dev/pingcrm	0
 nareshdevasani/all_ruby_deps	0
 narmadabj/greenlight	0
+nash-pillai/nixpkgs	0
 nashthecoder/marcus-bicycles-online	0
 nasserfq/thrb_ai	0
 natevick/devin-bt	0
 nathanzade/csv-product-parser	0
 nathanzade/time-4-paws	0
 nationalfevertracker/national-fever-tracker	0
+natsukagami/nixpkgs	0
 nautilustechnologyau/onebusaway-deep-links	0
 naveen2112/devopsrorbilling	0
 naveen2112/devopssampleror	0
@@ -4333,6 +4440,7 @@ nicksterious/ruby-alpine	0
 nico-or/turnoextra_app	0
 nicofh/venmo-drill	0
 nicolas1996-ing/ror-bases	0
+nicolasacchi/omeo	0
 nicolasyamada16/todo-list-api	0
 nicole-brito/mayo	0
 nicoleandreac983/jetmain	0
@@ -4346,11 +4454,13 @@ nirbelelti/PaymentsDemoApp	0
 nirmal-vaja/UniversityMain	0
 nirmal-vaja/university	0
 nitz8867/pickybitz	0
+nivais/nixpkgs	0
 njonge9/book_lending_library	0
 njonge9/pata	0
 nmasalkov/geolocator2	0
 nmori2022/vendelo	0
 nnhutan/devtank	0
+no1likesahero/gumroad	0
 noah-ing/knowverse	0
 noban64/PHOTO-TAGGING	0
 nobidev/docuseal	0
@@ -4368,6 +4478,7 @@ nouvalrz/course_report_management	0
 novainsilico/nixpkgs	0
 npresco/movie_night	0
 nriefff/greenlight_sun	0
+nschneble/rails-superstack	0
 nsellek/workout_app	0
 nshalman/nixpkgs	0
 ntmk202/sample_app	0
@@ -4399,6 +4510,7 @@ oistikbal/eksi-rails	0
 okamyuji/rails-sunabar-payments	0
 olegs-volaks/task_track	0
 omar-khaled-coder/TRANSPORTATION_SYSTEM	0
+omglazrgunpewpew/sure	0
 ominichan/sweetslog	0
 omni395/druzhba.biz.ua	0
 oneingan/nixpkgs	0
@@ -4447,6 +4559,7 @@ patrick498/sora-ve	0
 patrickfeeney03/gorails-blog	0
 patternspandemic/nixpkgs	0
 paucotan/dealhuntr	0
+paullanza/studio_sante_active	0
 paulrojasc/ecoDrive	0
 paulruach/RubyRetail	0
 paulschauss/autoanswer	0
@@ -4456,7 +4569,6 @@ pavlinov24121990/api-my-project	0
 pbek/nixpkgs	0
 pboling/maybe	0
 pchir643/diverstests	0
-pdxhackerspace/event-manager	0
 pdxhackerspace/member-zone	0
 pea-sys/maybe	0
 peat-psuwit/nixpkgs	0
@@ -4470,6 +4582,7 @@ peigongdsd/nixpkgs	0
 pencilritu/maybe	0
 penguin0526/interior_snaps	0
 penguoir/trays	0
+perfloop-oss/spree	0
 performant-software/core-data-connector	0
 performant-software/fuzzy-dates	0
 performant-software/iiif-cloud	0
@@ -4479,6 +4592,7 @@ petcare1/petcare	0
 pethl/netball_usa	0
 petre-enciu/ecomm	0
 petule/publisher_portal	0
+phChun/grimwilder	0
 phac-nml/pathogen-view-components	0
 phaer/nixpkgs	0
 phanhoang1808/sample_app	0
@@ -4502,11 +4616,14 @@ pikeeee/youtube-sharing	0
 pikeeee/youtube_video_sharing	0
 pileray/insta_clone	0
 pileray/rental_space	0
+pinn3/nixpkgs	0
 pironim/turbo_test_app	0
 pixelache/pixelapi	0
+pixelcmnd/nixpkgs	0
 pkharvey/nixpkgs	0
 pkim050/pkim_portfolio	0
 plebjournal/btc-journal	0
+pmakerhq/snugread-platform	0
 pmyjavec/nixpkgs	0
 poluxland/Clinica	0
 poluxland/PMM	0
@@ -4560,12 +4677,14 @@ radamnyc/video	0
 radioactive-labs/plutonium-app	0
 rafaeelaudibert/AABLD	0
 rafaeelaudibert/AABLD-2.0	0
+rafael-pissardo/lagom	0
 rafay222mk/Library-Management-System	0
 rafayet-monon/google-search-extractor	0
 rahadirafsanjani/bookstore_app	0
 railsroger/rails7blog	0
 raiyansayeed/listonymous	0
 rajeshwari-20csa36/blog	0
+rake5k/nixpkgs	0
 rakshitpatel3/Grader-Project	0
 ramen-ai-team/ramen-ai-backend	0
 ramgopalsiddh/blog_ror	0
@@ -4575,6 +4694,7 @@ raoahmer/staunch	0
 raoulvalstar/learning_path_blog	0
 raratul/CollectionManagementApp	0
 rardiol/nixpkgs	0
+rarebit-one/standard_pagination	0
 ratsclub/nixpkgs	0
 rav3ndust/nixpkgs	0
 ravenjoad/nixpkgs	0
@@ -4619,7 +4739,9 @@ rha-wtag/samson-jenkins	0
 rhendric/nixpkgs	0
 rhoriguchi/nixpkgs	0
 ricardogontarz/blog-with-rails	0
+riccardo-giomi/home-office	0
 riccardo-giomi/rails-places-and-pictures	0
+richardelles1/edennx-sign	0
 richardmaycode/goodsmith-wedding	0
 richardmaycode/mobbwash_clone	0
 richardmaycode/url-shortener	0
@@ -4678,6 +4800,7 @@ rrrnld/nixpkgs-fork	0
 rsdsllc-com-dipenc/pdf_viewer	0
 rubiii/mindful	0
 rubizza-camp/uber-music	0
+rubosstech/bullet_train	0
 ruby-benchmark/docuseal	0
 ruby-gems/tailwind_form	0
 ruby0b/nixpkgs	0
@@ -4752,6 +4875,7 @@ scottbearden/fishing	0
 scratchoo/superuser	0
 screensteps/screensteps_rails_evaluator	0
 sdnorm/qualified	0
+seahal/umaxica-apps-cosmos-access	0
 seam345/nixpkgs	0
 seamusn/blog_site	0
 sean-dickinson/meal-manifest	0
@@ -4774,6 +4898,7 @@ senbinil/horizon_app	0
 seniordevms57/gai-start	0
 sephalon/nixpkgs	0
 seqizz/nixpkgs	0
+sereot/maybe-finance	0
 sergio-pulido/rag-estimation-platform	0
 sergiohc/citizens_app	0
 sethstrouf/blog-v2-backend	0
@@ -4838,6 +4963,7 @@ sith-lord-vader/nixpkgs	0
 sivizius/nixpkgs	0
 siwjas/healthy_woman	0
 siwjas/mulher_plena	0
+sjau/nixpkgs	0
 skatezar/sk8zar	0
 skecth/bindrpz	0
 skedwin/greenlight	0
@@ -4869,6 +4995,7 @@ solbuker/Nala_demo	0
 somasis/nixpkgs	0
 sonhh-3626/ruby-on-rails	0
 southparkstan123/book-store-vue3	0
+soverin/mensa	0
 spacekimchi/lengua_me	0
 sparshalc/Pinfinity	0
 sparshalc/activity_trackable	0
@@ -4888,6 +5015,7 @@ srwicak/oyasumi	0
 sschuez/st-gym	0
 sshyran/ecosystem-dashboard	0
 sshyran/octobox	0
+stackblaze/docuseal	0
 stackbuilders/nixpkgs	0
 standardgit/boolearn	0
 stanleypliu/MaxMyCash	0
@@ -4908,10 +5036,12 @@ stnert/best-practices-badge	0
 studia-ti1/targowisko-api	0
 stweil/greenlight	0
 stylers-llc/greenlight	0
+sugar700/nixpkgs	0
 suho/google-search-ruby	0
 suho/nimble-survey-web	0
 suimi34/sandbox	0
 suissa/woofed-crm	0
+sulaeman-eman/appnea	0
 sumitkumarn/bank_apis	0
 sumitvekariya/flexile	0
 suncoast-devs/gateway	0
@@ -4971,6 +5101,7 @@ tc-compliance/bullet_train-billing-stripe	0
 tcheronneau/nixpkgs	0
 teamniteo/nixpkgs	0
 techknowlogick/nixpkgs	0
+techmore/rupert	0
 techouse/nixpkgs	0
 tefi-anbessa/test_bench	0
 tegonal/openfoodnetwork	0
@@ -4987,6 +5118,7 @@ test-org-1293772/bc-test	0
 tetran/Hotwire-ToDo	0
 teutat3s/nixpkgs	0
 tf-jlemasters/scrollscrollscroll	0
+tfc/nixpkgs	0
 thadeu/rails-react-monorepo	0
 thainda-0252/mini-blog	0
 thaiphuc2203/clone_bullet-train	0
@@ -4999,7 +5131,9 @@ thaontn-3638/sample_app	0
 thapakazi/learn_travis	0
 thatjarrett/CourseInsight	0
 the-s-anton/TinyURL	0
+the-s-anton/memory-app	0
 the-spectator/premium_air	0
+theCreator177/greasyfork	0
 thebullman/nomster	0
 theforestvn88/simple-elearning	0
 theforestvn88/wogi	0
@@ -5009,6 +5143,7 @@ themudassarhassan/expense-management-light	0
 theontoka/Blog_tutorial_2	0
 therabidbanana/avo-repro-3413	0
 therealrodk/portfolio	0
+theutz/nixpkgs	0
 thiagobarbosa-dev/task-manager	0
 thien0291/bullet-train	0
 thillux/nixpkgs	0
@@ -5040,6 +5175,7 @@ tlee911/otwarchive	0
 tms-trongdoan/Project-Elearning-Rails	0
 tmyracle/rails-learning-blog	0
 toandd-3643/sample_app	0
+toboter/babili	0
 toddbryant1966/greenlight	0
 toelke/nixpkgs	0
 toffycaluga/circadmin	0
@@ -5093,6 +5229,7 @@ tungnx-3642/sample-app	0
 tunthieudev/sample_app	0
 turboMaCk/nixpkgs	0
 turcol/rag-estimation-platform	0
+turion/nixpkgs	0
 tux255/blog	0
 tuxiqae/nixpkgs	0
 tvbeat/nixpkgs	0
@@ -5117,6 +5254,7 @@ ultraedu/ultraedufront	0
 umairabid/sweaty_wallet	0
 umtalderafael/aprendizdev	0
 underground0930/rental_space	0
+univerBEAUTY/univer-reviews-deploy	0
 unode/nixpkgs	0
 upenn-libraries/basira	0
 urimikhli/urlshorten	0
@@ -5154,6 +5292,7 @@ vbiletskii/polymorphic_issue	0
 vbrandl/nixpkgs	0
 vctrgbrl/blogistas	0
 vdemeester/nixpkgs	0
+vectortrust/openproject	0
 veeren08/sinatra_session_user	0
 veliertunc/investa	0
 vendored/nixpkgs	0
@@ -5162,6 +5301,7 @@ ventopreto/Desafio-API	0
 verilog15/repos9	0
 viamin/paid	0
 victorahm/app_demo	0
+victorahm/tequipano-web	0
 victordev1202/Avo_victor	0
 victorelpidio/Rails_AppRef	0
 victorgervac/condos_management_app	0
@@ -5185,6 +5325,7 @@ vinsgit/shop_gain_insight	0
 vinutama/servisin_be	0
 violetta1509/training_store	0
 viringo-dev/atenas	0
+virtual360-io/roundhouse	0
 vishal-kacha/Attendez	0
 vishalchd/MuSync	0
 vishalsadriya/testApp	0
@@ -5206,6 +5347,7 @@ vmakoed/issue-tracker-api	0
 vmarmash/api_dime_track	0
 vnctptr/dev-journal	0
 volcanic-uk/api-pagination	0
+volition-co/gumroad	0
 vonchristian/coop_balance	0
 vonchristian/permitbox	0
 vosechu/lpena_neighborhood_map	0
@@ -5234,6 +5376,7 @@ water-sucks/nixpkgs	0
 wathigo/jawaki-properties	0
 wattmto/nixpkgs	0
 wayne-digiteer/socmed	0
+waywho/whose-components	0
 wbcasey/awesome_companies	0
 wchresta/nixpkgs	0
 weave-logic-ai/sure-finance	0
@@ -5286,6 +5429,7 @@ xJGBx/roda-sequel_Template	0
 xddxdd/nixpkgs	0
 ximezusa/prueba_-Xime_clon_twitter	0
 xinyangli/nixpkgs	0
+xofyarg/nixpkgs	0
 xrelkd/nixpkgs	0
 xxxbrian/nixpkgs	0
 xxxlazy/greenlight	0
@@ -5321,6 +5465,7 @@ you4ik/maybe	0
 youmts/qiita_clone	0
 youngker/nixpkgs	0
 your/status-dashboard	0
+yousef-majidi-codalio/codalio-webapp-claimpilot	0
 yousty/yes-demo	0
 ypcethan/turbomarket	0
 yrcwwmillwork/octobox	0

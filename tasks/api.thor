@@ -19,7 +19,7 @@ class Test < Thor
       puts "\nTesting the NEXT API..."
 
       files = Dir.glob('test/unit/**/*_test.rb')
-                 .reject { _1.include?('version_test.rb') }  # PAGY::VERSION in files must be CURRENT
+                 .reject { it.include?('version_test.rb') }  # PAGY::VERSION in files must be CURRENT
                  .push('test/api/next_test.rb')
 
       run_tests(files, 'COMMAND_NAME' => 'NEXT_API', 'PAGY_NEXT' => 'true')

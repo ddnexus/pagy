@@ -4,7 +4,7 @@
 module Minitest
   module ShortenPaths
     def filter_backtrace(...) # :nodoc:
-      super.map { _1.sub(%r{^#{pwd}/}, '') }
+      super.map { it.sub(%r{^#{pwd}/}, '') }
     end
 
     private

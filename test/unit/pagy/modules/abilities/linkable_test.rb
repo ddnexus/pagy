@@ -95,8 +95,8 @@ describe 'Pagy::Linkable Specs' do
         end
 
         # Expose protected method
-        def call_compose_page_url(page, **opts)
-          compose_page_url(page, **opts)
+        def call_compose_page_url(page, **)
+          compose_page_url(page, **)
         end
       end
     end

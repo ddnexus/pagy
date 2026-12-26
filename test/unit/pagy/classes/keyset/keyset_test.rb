@@ -266,10 +266,10 @@ describe "Pagy Keyset" do
       end
 
       describe 'integrity of results' do
-        def slurp_by_page(page: nil, records: [], &block)
+        def slurp_by_page(page: nil, records: [], &)
           result = yield(page)
           records << result[:records]
-          result[:page] ? slurp_by_page(page: result[:page], records: records, &block) : records
+          result[:page] ? slurp_by_page(page: result[:page], records: records, &) : records
         end
 
         mixed_set = if model == Pet

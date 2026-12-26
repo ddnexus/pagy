@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |s|
   s.name        = 'pagy'
-  s.version     = '43.8.17'
+  s.version     = '43.9.0'
   s.authors     = ['Domizio Demichelis']
   s.email       = ['dd.nexus@gmail.com']
   s.summary     = 'Pagy 🐸 The Leaping Gem!'
@@ -22,5 +22,5 @@ Gem::Specification.new do |s|
   s.add_dependency 'json'
   s.add_dependency 'uri'
   s.add_dependency 'yaml'
-  s.required_ruby_version = '>= 3.3'
+  s.required_ruby_version = '>= 3.4'
 end
