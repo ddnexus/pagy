@@ -309,7 +309,8 @@ GEM
     securerandom (0.4.1)
     sequel (5.111.1)
       bigdecimal
-    simplecov (1.3.3)
+    simplecov (1.4.0)
+      prism (>= 1.5, < 3)
     sinatra (4.2.2)
       logger (>= 1.6.0)
       mustermann (~> 3.0)
@@ -387,7 +388,7 @@ DEPENDENCIES
   rubocop-rake
   rubocop-thread_safety
   sequel
-  simplecov (< 1.4)
+  simplecov
   sinatra
   sqlite3
   thor
@@ -506,7 +507,7 @@ CHECKSUMS
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   sequel (5.111.1) sha256=0dfe8b7e2d517e195604e62a8e531b29c451ce749aabc02178828c33a95d8b06
-  simplecov (1.3.3) sha256=a24750402d426b580bcc84f65058b2e290bbc230b90122dbadc685af81a3a427
+  simplecov (1.4.0) sha256=117ba07643c5f3a26faa127ef622740c0f07c07c11c132d53fc9c26512376bf4
   sinatra (4.2.2) sha256=3a0e63c600eb65d7ad6fa0d597a9533f2870d1862cc63ab7b0f7f0ad449ad42f
   sqlite3 (2.11.0) sha256=2f573986b198efd55373261934ca2e0c13e2eae8703d6e751bd13b3f531f6047
   sqlite3 (2.11.0-aarch64-linux-gnu) sha256=62c91c67eaec370f635b65bb38629afee6a495bb9e12353de1549a7e219182da

@@ -13,8 +13,6 @@ include Scripty # rubocop:disable Style/MixinUsage
 $LOAD_PATH.unshift(ROOT.join('gem/lib').to_s)
 require 'pagy/console'
 
-abort 'The docs show the Hash#inspect format of ruby >= 3.4: run this script with ruby >= 3.4' if RUBY_VERSION < '3.4'
-
 CHECK = ARGV.include?('--check')
 BLOCK = /^```ruby Console\n(.*?)^```/m
 
@@ -35,10 +33,10 @@ ensure
 end
 
 # Object ids change on each run
-def same?(actual, documented) = actual.map { _1.gsub(/0x\h{16}/, '0x') } == documented.map { _1.gsub(/0x\h{16}/, '0x') }
+def same?(actual, documented) = actual.map { it.gsub(/0x\h{16}/, '0x') } == documented.map { it.gsub(/0x\h{16}/, '0x') }
 
 outdated = []
-ROOT.glob('docs/**/*.md').reject { _1.basename.to_s.start_with?('CHANGELOG') }.sort.each do |path|
+ROOT.glob('docs/**/*.md').reject { it.basename.to_s.start_with?('CHANGELOG') }.sort.each do |path|
   content = path.read
   updated = content.gsub(BLOCK) do |whole|
     next whole unless Regexp.last_match(1).include?('>> ')

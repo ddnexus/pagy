@@ -28,7 +28,7 @@ group :development, :test do
   gem 'rubocop-performance'
   gem 'rubocop-rake'
   gem 'rubocop-thread_safety'
-  gem 'simplecov', '< 1.4', require: false # 1.4 requires ruby 3.4: remove the limit when pagy drops ruby 3.3
+  gem 'simplecov', require: false
   gem 'thor'
 end
 

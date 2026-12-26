@@ -407,10 +407,10 @@ describe "Pagy::Keyset::Keynav" do
       end
 
       describe 'integrity (crawling)' do
-        def slurp_by_page(page: nil, records: [], &block)
+        def slurp_by_page(page: nil, records: [], &)
           result = yield(page)
           records << result[:records]
-          result[:page] ? slurp_by_page(page: result[:page], records: records, &block) : records
+          result[:page] ? slurp_by_page(page: result[:page], records: records, &) : records
         end
 
         let(:mixed_set) do

@@ -22,7 +22,7 @@ class Pagy
     return unless calendar?
 
     series.map do |s|
-      s.map { _1 == :gap ? :gap : page_label(_1) }
+      s.map { it == :gap ? :gap : page_label(it) }
     end
   end
 

@@ -9,10 +9,10 @@ describe 'Pagy#series' do
     Class.new(Pagy) do
       attr_accessor :page, :last
 
-      def initialize(page: 1, last: 1, **options)
+      def initialize(page: 1, last: 1, **)
         @page = page
         @last = last
-        assign_options(**options)
+        assign_options(**)
       end
 
       # Expose protected method
@@ -35,11 +35,11 @@ describe 'Pagy#series' do
 
   describe 'calculations' do
     # Helper to generate series for a range of pages
-    def verify_series(label, last:, **options)
+    def verify_series(label, last:, **)
       (1..last).each do |page|
         # Use a unique label for each page iteration for storage feedback
         pagy = pagy_class.new(page: page, last: last)
-        expect("#{label}_page_#{page}" => pagy.series(**options)).to_hold
+        expect("#{label}_page_#{page}" => pagy.series(**)).to_hold
       end
     end
 

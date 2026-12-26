@@ -38,7 +38,7 @@ class Pagy
       translation = data[key] or return %([translation missing: "#{key}"])
       return translation if options.empty?
 
-      translation.gsub(/%{[^}]+?}/) { options.fetch(_1[2..-2].to_sym, _1) } # replace the interpolation placeholders
+      translation.gsub(/%{[^}]+?}/) { options.fetch(it[2..-2].to_sym, it) } # replace the interpolation placeholders
     end
 
     private
