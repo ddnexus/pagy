@@ -40,7 +40,7 @@ class Pagy
   # Inject the caller context into the Pagy instance
   module MethodOverride
     def pagy(...)
-      super.tap { _1[0].instance_variable_set(:@context, self) }
+      super.tap { it[0].instance_variable_set(:@context, self) }
     end
   end
   Method.prepend MethodOverride
