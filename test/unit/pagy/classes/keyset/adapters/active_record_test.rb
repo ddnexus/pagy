@@ -92,6 +92,14 @@ describe 'Pagy::Keyset::Adapters::ActiveRecord Specs' do
       _(casted[:birthdate]).must_equal Date.new(2023, 1, 1)
       _(casted[:name]).must_equal 'Test'
     end
+
+    it 'raises ArgumentError on non-scalar values' do
+      host.keyset = { birthdate: :asc }
+
+      [%w[2023-01-01 2023-01-02], { 'a' => 1 }].each do |value|
+        _ { host.send(:typecast, { birthdate: value }) }.must_raise ArgumentError
+      end
+    end
   end
 
   describe '#ensure_select' do
