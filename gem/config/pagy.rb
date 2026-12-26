@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Pagy initializer file (43.8.16)
+# Pagy initializer file (43.8.17)
 # See https://ddnexus.github.io/pagy/toolbox/configuration/initializer/
 
 

@@ -1,8 +1,7 @@
-### Changes in 43.8.16
+### Changes in 43.8.17
 
 <!-- changes_start -->
-- Improve the performance of pagination, URLs and navs (#957)
-- Fix the calendar pages when DST starts at midnight (#956) (Fix #955)
+- Restart the keyset pagination from a page param with values that do not fit their columns, instead of raising (#958)
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)
