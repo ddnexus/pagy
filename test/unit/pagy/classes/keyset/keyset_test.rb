@@ -57,11 +57,13 @@ describe "Pagy Keyset" do
         end
 
         let(:not_cutoffs) do
-          { 'integer'     => 5,
-            'string'      => 'x',
-            'hash'        => { 'id' => 5 },
-            'short array' => [],
-            'long array'  => [5, 6] }
+          { 'integer'       => 5,
+            'string'        => 'x',
+            'hash'          => { 'id' => 5 },
+            'short array'   => [],
+            'long array'    => [5, 6],
+            'nested array'  => [[5, 6]],
+            'nested hash'   => [{ 'id' => 5 }] }
         end
 
         it 'treats a page param that is not a cutoff as first page' do
@@ -70,6 +72,51 @@ describe "Pagy Keyset" do
 
             _(pagy.page).must_be_nil reason
             _(pagy.records.map(&:id)).must_equal [1, 2, 3, 4, 5], reason
+          end
+        end
+
+        let(:non_scalar_date_cutoffs) do
+          { 'array value' => [%w[2020-01-01 2020-01-02], 3],
+            'hash value'  => [{ 'a' => 1 }, 3] }
+        end
+
+        it 'treats a cutoff with non-scalar values as first page' do
+          set = model.order(:birthdate, :id)
+          first_ids = set.limit(3).map(&:id)
+          non_scalar_date_cutoffs.each do |reason, cutoff|
+            pagy = Pagy::Keyset.new(set, page: Pagy::B64.urlsafe_encode(cutoff.to_json), limit: 3)
+
+            _(pagy.page).must_be_nil reason
+            _(pagy.records.map(&:id)).must_equal first_ids, reason
+          end
+        end
+
+        if model == Pet
+          let(:non_scalar_time_cutoffs) do
+            { 'array value' => [[1, 2], 3],
+              'hash value'  => [{ 'a' => 1 }, 3] }
+          end
+
+          it 'treats a datetime cutoff with non-scalar values as first page' do
+            set = Event.order(:time, :id)
+            first_ids = set.limit(3).map(&:id)
+            non_scalar_time_cutoffs.each do |reason, cutoff|
+              pagy = Pagy::Keyset.new(set, page: Pagy::B64.urlsafe_encode(cutoff.to_json), limit: 3)
+
+              _(pagy.page).must_be_nil reason
+              _(pagy.records.map(&:id)).must_equal first_ids, reason
+            end
+          end
+        else
+          it 'treats a cutoff with uncastable values as first page' do
+            { 'invalid integer' => [model.order(:id), ['not_an_int']],
+              'boolean integer' => [model.order(:id), [true]],
+              'invalid date'    => [model.order(:birthdate, :id), ['not-a-date', 3]] }.each do |reason, (set, cutoff)|
+              pagy = Pagy::Keyset.new(set, page: Pagy::B64.urlsafe_encode(cutoff.to_json), limit: 3)
+
+              _(pagy.page).must_be_nil reason
+              _(pagy.records.map(&:id)).must_equal set.limit(3).map(&:id), reason
+            end
           end
         end
       end
@@ -256,7 +303,7 @@ describe "Pagy Keyset with a decimal keyset" do
   [Product, ProductSequel].each do |model|
     describe "with #{model}" do
       let(:set)              { model.order(:price, :id) }
-      let(:unbounded_prices) { %w[1e1000 -1e1000 1e1000000] }
+      let(:unbounded_prices) { ['1e1000', '-1e1000', '1e1000000', "1#{'0' * 2000}"] }
       let(:bounded_prices)   { %w[3.50 1e999 1e-1000 Infinity NaN] }
 
       it 'treats a cutoff decimal beyond MAX_DECIMAL_DIGITS as first page' do

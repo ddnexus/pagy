@@ -38,6 +38,8 @@ class Pagy
               result[k] = db.typecast_value(type, attributes[k])
             end
           end
+        rescue ::Sequel::InvalidValue => e
+          raise ArgumentError, e.message
         end
 
         def ensure_select

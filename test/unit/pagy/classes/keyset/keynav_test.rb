@@ -35,6 +35,8 @@ describe "Pagy::Keyset::Keynav" do
             'prior cutoff not array'   => ['key', 2, 3, 10, [20]],
             'page cutoff not array'    => ['key', 2, 3, [10], 20],
             'cutoff of the wrong size' => ['key', 2, 3, [10], [20, 21]],
+            'cutoff with array value'  => ['key', 2, 3, [[10, 11]], [20]],
+            'cutoff with hash value'   => ['key', 2, 3, [10], [{ 'id' => 20 }]],
             'last page with a cutoff'  => ['key', 2, 2, [10], [20]],
             'page without its cutoff'  => ['key', 2, 3, [10], nil],
             'prior cutoff on page 1'   => ['key', 1, 3, [10], [20], [30]],
@@ -73,6 +75,30 @@ describe "Pagy::Keyset::Keynav" do
 
           _(pagy.page).must_equal 1, reason
           _(pagy.records.map(&:id)).must_equal [1, 2], reason
+        end
+      end
+
+      it 'restarts from page 1 with a non-scalar or uncastable cutoff value' do
+        if model == Pet
+          set = Event.order(:time, :id)
+          first_ids = set.limit(2).map(&:id)
+          first_time = set.first.time.iso8601
+          malformed = { 'array prior cutoff' => [[[1, 2], 1], [first_time, 2], nil],
+                        'hash page cutoff'   => [[first_time, 1], [{ 'a' => 1 }, 2], nil],
+                        'hash next cutoff'   => [[first_time, 1], [first_time, 2], [{ 'a' => 1 }, 3]] }
+        else
+          set = model.order(:id)
+          first_ids = [1, 2]
+          malformed = { 'invalid prior cutoff' => [['bad'], [20], nil],
+                        'invalid page cutoff'  => [[10], ['bad'], nil],
+                        'invalid next cutoff'  => [[10], [20], ['bad']] }
+        end
+
+        malformed.each do |reason, cutoffs|
+          pagy = Pagy::Keyset::Keynav.new(set, page: ['key', 2, 4, *cutoffs], limit: 2)
+
+          _(pagy.page).must_equal 1, reason
+          _(pagy.records.map(&:id)).must_equal first_ids, reason
         end
       end
 
