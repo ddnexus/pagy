@@ -146,9 +146,9 @@ class Pagy
       "#{hint} AND (#{query})"
     end
 
-    # Check that the cutoff has scalar values that typecast without expanding decimals beyond MAX_DECIMAL_DIGITS
+    # Check that the cutoff has values that typecast without expanding decimals beyond MAX_DECIMAL_DIGITS
     def valid_cutoff?(cutoff)
-      return false unless cutoff.is_a?(Array) && cutoff.size == @keyset.size && cutoff.none?(Enumerable)
+      return false unless cutoff.is_a?(Array) && cutoff.size == @keyset.size
 
       typecast(@keyset.keys.zip(cutoff).to_h).each_value.none? { _1.is_a?(BigDecimal) && _1.exponent.abs > MAX_DECIMAL_DIGITS }
     rescue ArgumentError

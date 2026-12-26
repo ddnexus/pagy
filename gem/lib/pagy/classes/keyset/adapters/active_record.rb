@@ -25,6 +25,9 @@ class Pagy
           model = @set.model
           {}.tap do |result|
             @keyset.each_key do |k|
+              # Active Record would expand an array into many placeholders, and fail to cast or quote a hash
+              raise ArgumentError, "non-scalar value for #{k}" if attributes[k].is_a?(Enumerable)
+
               result[k] = model.type_for_attribute(k).cast(attributes[k])
             end
           end

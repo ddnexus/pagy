@@ -93,6 +93,24 @@ describe 'Pagy::Keyset::Adapters::Sequel Specs' do
 
       _ { host.send(:typecast, { birthdate: 'not-a-date' }) }.must_raise ArgumentError
     end
+
+    it 'keeps the cutoff of array and jsonb columns' do
+      db = Sequel.mock(host: :postgres)
+      db.extension :pg_array, :pg_json
+      db.define_singleton_method(:schema) do |*|
+        [[:id, { type: :integer, primary_key: true }], [:tags, { type: :integer_array }], [:data, { type: :jsonb }]]
+      end
+      model = Class.new(Sequel::Model(db[:items]))
+
+      { tags: [[1, 2], 'ARRAY[1,2]'], data: [{ 'a' => 1 }, %('{"a":1}'::jsonb)] }.each do |column, (value, literal)|
+        page = Pagy::B64.urlsafe_encode([value, 3].to_json)
+        db.sqls # clear the log
+        pagy = Pagy::Keyset.new(model.order(column, :id), page:, limit: 2)
+
+        _(pagy.page).must_equal page
+        _(db.sqls.last).must_include literal
+      end
+    end
   end
 
   describe '#ensure_select' do
