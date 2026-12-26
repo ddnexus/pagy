@@ -26,12 +26,12 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        ruby-version: [ '3.3', '3.4', '4.0' ]
+        ruby-version: [ '3.3', '3.4', '4.0', '4.1' ]
       fail-fast: false
     steps:
       - uses: actions/checkout@v7
       - name: Set up ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.351.0
         with:
           ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
