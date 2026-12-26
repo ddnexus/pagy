@@ -103,8 +103,7 @@ class PagyDemo < Sinatra::Base
     def style_menu
       html = +%(<div id="style-menu"> )
       SECTIONS.each_key do |section|
-        name    = section.to_s
-        name[0] = name[0].capitalize
+        name = section.to_s.capitalize
         html << %(<a href="/#{section}">#{name}</a>)
       end
       html << %(</div>)
@@ -327,7 +326,7 @@ class PagyDemo < Sinatra::Base
 
   template :page do
     <<~ERB
-      <h1><%= title = section.to_s; title[0] = title[0].capitalize; title %></h1>
+      <h1><%= section.to_s.capitalize %></h1>
 
       <% if css_anchor %>
         <p>Check the <u><i><b><a href="http://ddnexus.github.io/pagy/resources/stylesheets/#<%= css_anchor %>" target="blank"><%= css_anchor.gsub('-', '.') %></a></b></u></i>
