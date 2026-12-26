@@ -20,7 +20,7 @@ expect the old/deprecated functionality to be supported ONLY during the current 
 
 ### Recommended Version Constraint
 
-Given a version number `MAJOR.MINOR.PATCH` (e.g. `43.8.17`):
+Given a version number `MAJOR.MINOR.PATCH` (e.g. `43.9.0`):
 
 The `gem 'pagy', '~> 43.0'` Gemfile entry (without the PATCH number) ensures that the `bundle update` command will update pagy to
 the most recent version WITHOUT BREAKING CHANGES.
@@ -55,6 +55,11 @@ If you upgrade from version `< 9.0.0` see the following:
   **IMPORTANT**: The [Issue #890](https://github.com/ddnexus/pagy/issues/890) still affect the `:max_pages` option, so stop using it ASAP.
 - `:client_max_limit` and `:max_limit` options: use `:client_limit` instead.
 <hr>
+
+#### Version 43.9.0
+
+- Update min ruby version to 3.4 (drop 3.3)
+- Fix the demo app with ruby 4.1 (frozen Symbol#to_s)
 
 #### Version 43.8.17
 

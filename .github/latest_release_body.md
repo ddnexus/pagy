@@ -1,7 +1,8 @@
-### Changes in 43.8.17
+### Changes in 43.9.0
 
 <!-- changes_start -->
-- Restart the keyset pagination from a page param with values that do not fit their columns, instead of raising (#958)
+- Update min ruby version to 3.4 (drop 3.3)
+- Fix the demo app with ruby 4.1 (frozen Symbol#to_s)
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)
