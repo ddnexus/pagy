@@ -31,9 +31,9 @@ jobs:
         with:
           chrome-version: latest
       - name: Set up ruby
-        uses: ruby/setup-ruby@v1.349.0
+        uses: ruby/setup-ruby@v1.351.0
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
           bundler-cache: true
       - name: Test E2E apps
         run: bundle exec thor test:e2e:apps

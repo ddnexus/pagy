@@ -40,5 +40,5 @@ jobs:
       - name: Test current and next API
         run: bundle exec thor test:api:all
       - name: Test API Coverage
-        if: matrix.ruby-version == '4.0'
+        if: matrix.ruby-version == '4.1'
         run: bundle exec thor test:api:coverage # fail for coverage < 100%
