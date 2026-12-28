@@ -42,6 +42,17 @@ describe 'Pagy::Offset Specs' do
       _(pagy.next).must_be_nil
     end
 
+    it 'calculates the exact last page for counts past Float precision' do
+      count = (2**53) + 1
+      pagy  = pagy_class.new(count:, limit: 1, page: count)
+      _(pagy.last).must_equal count
+      _(pagy.from).must_equal count
+      _(pagy.to).must_equal count
+      _(pagy.in).must_equal 1
+
+      _(pagy_class.new(count: 10**18, limit: 3).last).must_equal 333_333_333_333_333_334
+    end
+
     it 'handles count 0' do
       pagy = pagy_class.new(count: 0)
       _(pagy.last).must_equal 1
