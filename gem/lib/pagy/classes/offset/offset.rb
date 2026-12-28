@@ -49,7 +49,7 @@ class Pagy
     def offset? = true
 
     def assign_last
-      @last = (@count.to_f / @limit).ceil
+      @last = @count.ceildiv(@limit)
       @last = 1 if @last < 1
     end
 
