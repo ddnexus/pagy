@@ -49,9 +49,7 @@ class Pagy
     def offset? = true
 
     def assign_last
-      # Integer division: a Float quotient loses precision for counts past 2**53,
-      # which can make the actual last page look out of range
-      @last = (@count + @limit - 1) / @limit
+      @last = @count.ceildiv(@limit)
       @last = 1 if @last < 1
     end
 
