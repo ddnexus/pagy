@@ -63,6 +63,13 @@ describe 'Pagy::Request Specs' do
 
     it 'returns nil for a param longer than a 64-bit integer' do
       _(Pagy::Request.integer('9' * 20)).must_be_nil
+      _(Pagy::Request.integer("-#{'9' * 20}")).must_be_nil
+    end
+
+    it 'does not count a sign or leading zeros toward the length' do
+      _(Pagy::Request.integer("#{'0' * 19}2")).must_equal 2
+      _(Pagy::Request.integer("+#{'9' * 19}")).must_equal(('9' * 19).to_i)
+      _(Pagy::Request.integer('-0002')).must_equal(-2)
     end
   end
 

@@ -6,10 +6,14 @@ class Pagy
   class Request
     MAX_INTEGER_LENGTH = ((2**63) - 1).to_s.length # digits of the largest 64-bit integer: longer params cost CPU and memory
 
-    # Parse a client integer param, or return nil when it is too long to be valid
+    # Parse a client integer param, or return nil when it is too long to be valid.
+    # The limit is on the significant digits: a sign or leading zeros do not make
+    # a small value too long (e.g. a zero-padded page param), and stripping them
+    # keeps the conversion itself bounded to MAX_INTEGER_LENGTH digits.
     def self.integer(value)
-      value = value.to_s
-      value.to_i if value.length <= MAX_INTEGER_LENGTH
+      value  = value.to_s.sub(/\A([+-]?)0+(?=\d)/, '\1')
+      digits = value.start_with?('+', '-') ? value.length - 1 : value.length
+      value.to_i if digits <= MAX_INTEGER_LENGTH
     end
 
     def initialize(options)
