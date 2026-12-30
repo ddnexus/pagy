@@ -17,11 +17,11 @@ ar:
     next: "&gt;"
     gap: "&hellip;"
     item_name:
-      zero: "صفر"
+      zero: "عناصر"
       one: "عنصر"
       two: "عنصرين"
-      few: "قليل"
-      many: "كثير"
+      few: "عناصر"
+      many: "عنصر"
       other: "عناصر"
     info_tag:
       no_count: "الصفحة %{page} من %{pages}"
