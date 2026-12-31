@@ -1,8 +1,8 @@
-### Changes in 43.9.0
+### Changes in 43.9.1
 
 <!-- changes_start -->
-- Update min ruby version to 3.4 (drop 3.3)
-- Fix the demo app with ruby 4.1 (frozen Symbol#to_s)
+- Fix the Arabic item_name plural forms (#962)
+- fix(offset): calculate last page with integer division (#960)
 <!-- changes_end -->
 
 [CHANGELOG](https://ddnexus.github.io/pagy/changelog)
