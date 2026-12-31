@@ -22,7 +22,7 @@ ar:
       two: "عنصرين"
       few: "عناصر"
       many: "عنصر"
-      other: "عناصر"
+      other: "عنصر"
     info_tag:
       no_count: "الصفحة %{page} من %{pages}"
       no_items: "لا يوجد %{item_name}"
