@@ -64,6 +64,20 @@ describe 'Pagy::CLI Specs' do
       end
     end
 
+    it 'checks for the cloned file name, not the app name' do
+      checked = nil
+      not_found = lambda do |path|
+        checked = path
+        false
+      end
+      File.stub :exist?, not_found do
+        FileUtils.stub :cp, true do
+          capture_io { cli.start(%w[clone demo]) }
+        end
+      end
+      _(checked).must_equal 'demo.ru'
+    end
+
     it 'overwrites if user says yes' do
       File.stub :exist?, true do
         cli.stub :gets, 'y' do
