@@ -91,10 +91,13 @@ class Pagy
     def clone_app(name)
       abort "Expected APP to be in [#{PagyApps::INDEX.keys.join(', ')}]; got #{name.inspect}" unless PagyApps::INDEX.key?(name)
 
-      if File.exist?(name)
-        print "Do you want to overwrite the #{name.inspect} file? (y/n)> "
-        answer = gets.chomp
-        abort "#{name.inspect} file already present" unless answer.start_with?(/y/i)
+      # FileUtils.cp copies the app file (e.g. demo.ru) into the current dir,
+      # so the overwrite check must look for that file name, not the app name
+      file = File.basename(PagyApps::INDEX[name])
+      if File.exist?(file)
+        print "Do you want to overwrite the #{file.inspect} file? (y/n)> "
+        answer = gets.to_s.chomp
+        abort "#{file.inspect} file already present" unless answer.start_with?(/y/i)
       end
       FileUtils.cp(PagyApps::INDEX[name], '.', verbose: true)
     end
