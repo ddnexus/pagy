@@ -78,6 +78,12 @@ describe 'Pagy::CalendarPaginator' do
       _(counts.sum).must_equal 504
     end
 
+    it 'renders series_nav_js with the counts' do
+      calendar, = MockApp::CalendarCounts.new.pagy(:calendar, collection, year: conf)
+
+      _(calendar[:year].series_nav_js).must_match(/\A<nav class="pagy series-nav-js"/)
+    end
+
     it 'handles missing pagy_calendar_counts' do
       # MockApp::Calendar does NOT implement pagy_calendar_counts
       app = MockApp::Calendar.new

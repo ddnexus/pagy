@@ -19,7 +19,7 @@ class Pagy
                     %( #{anchor_string}) if anchor_string}).split(PAGE_TOKEN, 2)
 
     lambda do |page, text = page_label(page), classes: nil, aria_label: nil|
-      title = if calendar? && (counts = @options[:counts])
+      title = if calendar? && page != PAGE_TOKEN && (counts = @options[:counts])
                 count    = counts[page - 1]
                 classes  = classes ? "#{classes} empty-page" : 'empty-page' if count.zero?
                 info_key = count.zero? ? 'pagy.info_tag.no_items' : 'pagy.info_tag.single_page'
