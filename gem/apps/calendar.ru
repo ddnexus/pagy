@@ -211,7 +211,7 @@ ActiveRecord::Base.logger = Logger.new(output)
 # Connection
 ActiveRecord::Base.establish_connection(adapter: 'sqlite3', database: 'file:memdb1?mode=memory&cache=shared')
 
-Date.beginning_of_week = :monday   # just for rails default compatibiity
+Date.beginning_of_week = :monday   # just for rails default compatibility
 # Groupdate initializer  (https://github.com/ankane/groupdate)
 # Groupdate week_start default is :sunday, while rails and pagy default to :monday
 Groupdate.week_start = :monday
