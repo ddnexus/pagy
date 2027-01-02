@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'unit/test_helper'
+require 'pagy/classes/request'
 require 'pagy/toolbox/helpers/limit_tag_js'
 
 describe 'Pagy#limit_tag_js' do
@@ -71,5 +72,16 @@ describe 'Pagy#limit_tag_js' do
   it 'accepts client_limit override' do
     html = pagy.limit_tag_js(client_limit: 50)
     _(html).must_match(/max="50"/)
+  end
+
+  it 'applies the URL options to the URL token' do
+    request = Pagy::Request.new(request: { base_url: 'http://example.com', path: '/items', params: { 'a' => '1' } })
+    pagy    = Pagy::Offset.new(count: 100, page: 3, limit: 20, client_limit: 100, request: request)
+    url     = ->(**options) { JSON.parse(Pagy::B64.decode(pagy.limit_tag_js(**options)[/data-pagy="([^"]+)"/, 1]))[2] }
+
+    _(url.()).must_equal '/items?a=1&page=P &limit=L '
+    _(url.(absolute: true, path: '/other', fragment: 'list', querify: ->(q) { q['b'] = '2' }))
+      .must_equal 'http://example.com/other?a=1&page=P &limit=L &b=2#list'
+    _(url.(limit: 50)).must_equal '/items?a=1&page=P &limit=L '
   end
 end
