@@ -130,6 +130,13 @@ describe 'Pagy#a_lambda' do
 
         _(output).must_match(/class="empty-page"/)
       end
+
+      it 'does not add title or class to the page token' do
+        # series_nav_js has one anchor for all the pages
+        output = pagy_counts.a_lambda.call(Pagy::PAGE_TOKEN, Pagy::LABEL_TOKEN)
+
+        _(output).must_equal '<a href="https://example.com/foo?&amp;not=%26not&amp;page=P ">L</a>'
+      end
     end
   end
 end
