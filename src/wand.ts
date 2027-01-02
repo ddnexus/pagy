@@ -768,7 +768,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   `;
 
   // INITIALIZE
-  // Append CSS ovveride style tag in <head>
+  // Append CSS override style tag in <head>
   const styleTagOverride = document.createElement('style');
   styleTagOverride.id    = 'pagy-wand-override';
   document.head.appendChild(styleTagOverride);
